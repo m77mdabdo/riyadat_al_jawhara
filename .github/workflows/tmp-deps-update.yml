@@ -1,0 +1,25 @@
+name: tmp deps update
+on:
+  push:
+    branches: ['tmp/deps-update']
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, gd, exif, zip
+          coverage: none
+      - run: composer update laravel/framework 'symfony/*' guzzlehttp/guzzle guzzlehttp/psr7 league/commonmark nesbot/carbon setasign/fpdi spatie/laravel-medialibrary vlucas/phpdotenv laravel/pint --with-all-dependencies --no-interaction --no-scripts --prefer-dist 2>&1 | tail -80
+      - run: composer audit --locked || true
+      - run: composer show --locked | grep -E "^(laravel/framework|symfony/(http-foundation|http-kernel|routing|mime|html-sanitizer)|spatie/laravel-medialibrary|guzzlehttp/guzzle|filament/filament|livewire/livewire) "
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm audit --omit=dev || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lock
+          path: composer.lock
