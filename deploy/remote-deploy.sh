@@ -24,6 +24,8 @@ rm -f "$RELEASE/public/storage" && ln -sfn "$APP/shared/storage/app/public" "$RE
 cd "$RELEASE"
 composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
 php artisan migrate --force
+# Create any image sizes added since the photo was uploaded (only the missing ones, so this is quick).
+php artisan media-library:regenerate --only-missing --force --no-interaction || true
 php artisan optimize
 php artisan filament:optimize || true
 

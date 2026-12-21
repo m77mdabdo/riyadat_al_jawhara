@@ -38,6 +38,15 @@ class SecurityTest extends TestCase
         $response->assertHeaderMissing('Strict-Transport-Security');
     }
 
+    public function test_responses_do_not_advertise_the_php_version(): void
+    {
+        $this->app['router']->get('/__powered-by', fn () => response('ok')->header('X-Powered-By', 'PHP/8.5.0'))
+            ->middleware('web');
+
+        $this->get('/__powered-by')->assertOk()->assertHeaderMissing('X-Powered-By');
+        $this->get(route('home'))->assertHeaderMissing('X-Powered-By');
+    }
+
     public function test_error_pages_and_admin_also_send_headers(): void
     {
         $this->get('/does-not-exist')->assertNotFound()->assertHeader('X-Frame-Options', 'SAMEORIGIN');
