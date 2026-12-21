@@ -2,6 +2,8 @@ name: tmp deps update
 on:
   push:
     branches: ['tmp/deps-update']
+permissions:
+  contents: write
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -19,7 +21,6 @@ jobs:
         with:
           node-version: '20'
       - run: npm audit --omit=dev || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lock
-          path: composer.lock
+      - run: |
+          git config user.name "Mohamed Abdo"; git config user.email "mohamedabdo2002815@gmail.com"
+          git add composer.lock && git commit -m "lock" && git push origin HEAD:tmp/deps-update-lock
