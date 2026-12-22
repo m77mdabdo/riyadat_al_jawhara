@@ -14,7 +14,7 @@ jobs:
           php-version: '8.4'
           extensions: mbstring, intl, gd, exif, zip
           coverage: none
-      - run: composer update laravel/framework 'symfony/*' guzzlehttp/guzzle guzzlehttp/psr7 league/commonmark nesbot/carbon setasign/fpdi spatie/laravel-medialibrary vlucas/phpdotenv laravel/pint --with-all-dependencies --no-interaction --no-scripts --prefer-dist 2>&1 | tail -80
+      - run: composer update league/commonmark --with-all-dependencies --no-interaction --no-scripts --prefer-dist 2>&1 | tail -20
       - run: composer audit --locked || true
       - run: composer show --locked | grep -E "^(laravel/framework|symfony/(http-foundation|http-kernel|routing|mime|html-sanitizer)|spatie/laravel-medialibrary|guzzlehttp/guzzle|filament/filament|livewire/livewire) "
       - uses: actions/setup-node@v4
@@ -23,4 +23,4 @@ jobs:
       - run: npm audit --omit=dev || true
       - run: |
           git config user.name "Mohamed Abdo"; git config user.email "mohamedabdo2002815@gmail.com"
-          git add composer.lock && git commit -m "lock" && git push origin HEAD:tmp/deps-update-lock
+          git add composer.lock && git commit -m "lock" && git push origin HEAD:tmp/commonmark-lock
