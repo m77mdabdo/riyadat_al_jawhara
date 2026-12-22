@@ -16,6 +16,7 @@ class ContactForm
         'city' => [true, false],
         'service_id' => [true, false],
         'stone_type_id' => [true, false],
+        'area_m2' => [true, false],
         'message' => [true, true],
     ];
 

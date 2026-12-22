@@ -1,7 +1,7 @@
 {{-- Heritage in stone (inspiration imagery, clearly labelled) --}}
 <section class="py-20">
     <div x-reveal class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-section-heading :title="__('site.home.heritage_title')" :subtitle="__('site.home.heritage_subtitle')" class="mb-12" />
+        <x-section-heading :eyebrow="__('site.home.eyebrow_heritage')" :title="__('site.home.heritage_title')" :subtitle="__('site.home.heritage_subtitle')" class="mb-12" />
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach (\App\Support\HomeSections::heritageItems() as $item)
                 @php $heritageUrl = $item['slot'] !== '' ? \App\Support\SiteImages::url($item['slot']) : null; @endphp

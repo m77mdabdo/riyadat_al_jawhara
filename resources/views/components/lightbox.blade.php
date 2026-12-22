@@ -110,7 +110,7 @@
         role="dialog"
         aria-modal="true"
         aria-label="{{ $alt ?? __('site.projects.gallery') }}"
-        class="fixed inset-0 z-[70] bg-charcoal/95 flex items-center justify-center p-4 sm:p-12"
+        class="fixed inset-0 z-[70] bg-night/95 flex items-center justify-center p-4 sm:p-12"
         @click.self="hide()"
         @keydown.escape.window="open && hide()"
         @keydown.arrow-right.window="open && arrow('ArrowRight')"

@@ -62,6 +62,14 @@ export default {
                     600: '#946F2B',
                     700: '#765720',
                 },
+                // Warm near-black for dark sections (hero, testimonials, journey,
+                // stats, footer): stone in shade rather than flat grey.
+                // cream on night 16.2, gold-400 on night 7.5, stone-300 9.0.
+                night: '#1C1915',
+                // Al Sadu weave red: pattern accent only (7.8 on cream).
+                sadu: '#8A2F24',
+                // WhatsApp action only; darkened for white text (5.3).
+                whatsapp: '#1F7A4D',
                 terracotta: {
                     DEFAULT: '#B9623F',
                     400: '#CF8062',

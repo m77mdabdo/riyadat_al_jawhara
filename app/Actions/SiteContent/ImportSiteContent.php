@@ -8,6 +8,7 @@ use App\Enums\PageKey;
 use App\Models\Menu;
 use App\Models\Page;
 use App\Models\SiteImage;
+use App\Support\Navigation;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -61,6 +62,9 @@ class ImportSiteContent
             $order = 0;
             foreach (self::MENU_ROUTES as $route => $key) {
                 if ($location === MenuLocation::Footer && $route === 'home') {
+                    continue;
+                }
+                if ($location === MenuLocation::Header && ! in_array($route, Navigation::HEADER_ROUTES, true)) {
                     continue;
                 }
                 $menu->allItems()->create([

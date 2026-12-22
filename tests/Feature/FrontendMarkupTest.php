@@ -24,12 +24,12 @@ class FrontendMarkupTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_header_has_faq_link_and_accessible_menu_button(): void
+    public function test_faq_stays_reachable_and_menu_button_is_accessible(): void
     {
         $html = $this->get(route('home'))->assertOk()->getContent();
 
-        // Desktop nav, mobile nav and footer.
-        $this->assertSame(3, substr_count($html, 'href="'.route('faq').'"'));
+        // Design system v2: six header links; FAQ lives in the phone menu and the footer.
+        $this->assertSame(2, substr_count($html, 'href="'.route('faq').'"'));
         $this->assertStringContainsString('aria-controls="mobile-menu"', $html);
         $this->assertStringContainsString(':aria-expanded="open.toString()"', $html);
         $this->assertStringContainsString('id="mobile-menu"', $html);

@@ -2,7 +2,7 @@
 @if ($stoneCategories->isNotEmpty())
     <section class="bg-white py-20">
         <div x-reveal class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading :title="__('site.home.categories_title')" :subtitle="__('site.home.categories_subtitle')" class="mb-12" />
+            <x-section-heading :eyebrow="__('site.home.eyebrow_categories')" :title="__('site.home.categories_title')" :subtitle="__('site.home.categories_subtitle')" class="mb-12" />
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach ($stoneCategories as $category)
                     @php
@@ -15,7 +15,7 @@
                         @if ($tileUrl)
                             <img src="{{ $tileUrl }}" @if ($tileSrcset) srcset="{{ $tileSrcset }}" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" @endif alt="" aria-hidden="true" width="1280" height="853" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                         @endif
-                        <span class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent" aria-hidden="true"></span>
+                        <span class="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" aria-hidden="true"></span>
                         <span class="relative">
                             <span class="block text-lg font-semibold text-cream font-display">{{ $category->name }}</span>
                             <span class="mt-1 block text-sm text-stone-200">{{ trans_choice('site.home.stones_count', $category->stone_types_count, ['count' => $category->stone_types_count]) }}</span>

@@ -1,9 +1,9 @@
 {{-- Testimonials --}}
 @if ($testimonials->isNotEmpty())
-    <section x-reveal class="relative py-20 bg-charcoal text-cream overflow-hidden">
+    <section x-reveal class="relative py-20 bg-night text-cream overflow-hidden">
         <img src="{{ \App\Support\SiteImages::url('texture-granite', asset('images/textures/stone-texture.webp')) }}" @if ($srcset = \App\Support\SiteImages::srcset('texture-granite')) srcset="{{ $srcset }}" sizes="100vw" @endif alt="" aria-hidden="true" width="1280" height="853" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-10">
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading :title="__('site.home.testimonials')" tone="light" class="mb-12" />
+            <x-section-heading :eyebrow="__('site.home.eyebrow_testimonials')" :title="__('site.home.testimonials')" tone="light" class="mb-12" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" x-data>
                 @foreach ($testimonials as $testimonial)
                     <div class="rounded-xl bg-white/5 border border-white/10 p-6">

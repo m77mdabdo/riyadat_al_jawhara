@@ -34,19 +34,19 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
             <label for="name-{{ $honeypotId }}" class="block text-sm font-medium text-charcoal mb-1">{{ __('site.blog.comment_form_name') }}</label>
-            <input type="text" name="name" id="name-{{ $honeypotId }}" required maxlength="255" autocomplete="name" value="{{ $value('name') }}" @if ($error('name')) aria-invalid="true" aria-describedby="name-{{ $honeypotId }}-error" @endif class="w-full rounded-md border-stone-300 px-3 py-2.5 text-base sm:text-sm focus:border-charcoal focus:ring-charcoal @if ($error('name')) border-red-400 @endif">
+            <input type="text" name="name" id="name-{{ $honeypotId }}" required maxlength="255" autocomplete="name" value="{{ $value('name') }}" @if ($error('name')) aria-invalid="true" aria-describedby="name-{{ $honeypotId }}-error" @endif class="w-full rounded-md border-stone-500 px-3 py-2.5 text-base sm:text-sm focus:border-charcoal focus:ring-charcoal @if ($error('name')) border-red-400 @endif">
             @if ($error('name')) <p id="name-{{ $honeypotId }}-error" class="mt-1 text-sm text-red-600">{{ $error('name') }}</p> @endif
         </div>
         <div>
             <label for="email-{{ $honeypotId }}" class="block text-sm font-medium text-charcoal mb-1">{{ __('site.blog.comment_form_email') }}</label>
-            <input type="email" name="email" id="email-{{ $honeypotId }}" required maxlength="255" autocomplete="email" dir="ltr" value="{{ $value('email') }}" @if ($error('email')) aria-invalid="true" aria-describedby="email-{{ $honeypotId }}-error" @endif class="w-full rounded-md border-stone-300 px-3 py-2.5 text-base sm:text-sm focus:border-charcoal focus:ring-charcoal @if ($error('email')) border-red-400 @endif">
+            <input type="email" name="email" id="email-{{ $honeypotId }}" required maxlength="255" autocomplete="email" dir="ltr" value="{{ $value('email') }}" @if ($error('email')) aria-invalid="true" aria-describedby="email-{{ $honeypotId }}-error" @endif class="w-full rounded-md border-stone-500 px-3 py-2.5 text-base sm:text-sm focus:border-charcoal focus:ring-charcoal @if ($error('email')) border-red-400 @endif">
             @if ($error('email')) <p id="email-{{ $honeypotId }}-error" class="mt-1 text-sm text-red-600">{{ $error('email') }}</p> @endif
         </div>
     </div>
 
     <div>
         <label for="body-{{ $honeypotId }}" class="block text-sm font-medium text-charcoal mb-1">{{ __('site.blog.comment_form_body') }}</label>
-        <textarea name="body" id="body-{{ $honeypotId }}" rows="4" required maxlength="2000" @if ($error('body')) aria-invalid="true" aria-describedby="body-{{ $honeypotId }}-error" @endif class="w-full rounded-md border-stone-300 px-3 py-2.5 text-base sm:text-sm focus:border-charcoal focus:ring-charcoal @if ($error('body')) border-red-400 @endif">{{ $value('body') }}</textarea>
+        <textarea name="body" id="body-{{ $honeypotId }}" rows="4" required maxlength="2000" @if ($error('body')) aria-invalid="true" aria-describedby="body-{{ $honeypotId }}-error" @endif class="w-full rounded-md border-stone-500 px-3 py-2.5 text-base sm:text-sm focus:border-charcoal focus:ring-charcoal @if ($error('body')) border-red-400 @endif">{{ $value('body') }}</textarea>
         @if ($error('body')) <p id="body-{{ $honeypotId }}-error" class="mt-1 text-sm text-red-600">{{ $error('body') }}</p> @endif
     </div>
 

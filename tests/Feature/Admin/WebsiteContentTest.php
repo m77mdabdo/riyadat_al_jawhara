@@ -243,7 +243,7 @@ class WebsiteContentTest extends TestCase
         $en = $this->html(route('home', ['locale' => 'en']));
         $this->assertStringContainsString('Craft you can measure', $en);
         $this->assertStringNotContainsString('home-faq-', $en);
-        $this->assertStringContainsString('from-charcoal/95', $en);
+        $this->assertStringContainsString('from-night/95', $en);
         $this->assertSame(2, substr_count($en, 'href="'.url('/en/stones').'/'));
         $this->assertStringContainsString('حرفية يمكن قياسها', $this->html(route('home', ['locale' => 'ar'])));
     }

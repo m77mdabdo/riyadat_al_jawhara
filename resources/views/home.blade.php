@@ -27,7 +27,7 @@
     @endpush
 
     {{-- Hero --}}
-    <section class="hero-cinema relative bg-charcoal text-cream overflow-hidden min-h-hero flex flex-col"
+    <section class="hero-cinema relative bg-night text-cream overflow-hidden min-h-hero flex flex-col"
         x-cinema data-cinema="exit"
         aria-roledescription="carousel"
         aria-label="{{ __('site.common.slideshow') }}"
@@ -79,20 +79,21 @@
 
         <div x-show="cursorFx" x-cloak class="absolute inset-0" :style="`background: radial-gradient(500px circle at ${mx}% ${my}%, rgba(248,246,243,0.10), transparent 60%)`"></div>
 
-        <div class="hero-copy relative flex-1 flex items-center">
+        <div class="hero-copy relative flex-1 flex items-end">
             <div class="w-full">
                 @forelse ($sliders->values() as $index => $slider)
-                    <div x-show="active === {{ $index }}" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" @if ($index > 0) x-cloak @endif role="group" aria-roledescription="slide" aria-label="{{ $index + 1 }} / {{ $sliders->count() }}" class="hero-rise max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+                    <div x-show="active === {{ $index }}" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" @if ($index > 0) x-cloak @endif role="group" aria-roledescription="slide" aria-label="{{ $index + 1 }} / {{ $sliders->count() }}" class="hero-rise max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-32 sm:pb-20 text-start">
+                        <p class="text-sm font-bold text-gold-400 ltr:text-xs ltr:tracking-[0.14em]">{{ __('site.meta.site_name') }}</p>
                         {{-- One h1 per page: later slides use an h2 with the same styling. --}}
-                        <{{ $index === 0 ? 'h1' : 'h2' }} class="text-hero font-bold ltr:tracking-tight break-words">{{ $slider->title }}</{{ $index === 0 ? 'h1' : 'h2' }}>
+                        <{{ $index === 0 ? 'h1' : 'h2' }} class="mt-3 max-w-3xl text-hero font-bold ltr:tracking-tight break-words">{{ $slider->title }}</{{ $index === 0 ? 'h1' : 'h2' }}>
                         @if ($slider->subtitle)
-                            <p class="mt-5 text-base sm:text-lg text-stone-300 max-w-2xl mx-auto">{{ $slider->subtitle }}</p>
+                            <p class="mt-5 text-base sm:text-lg text-stone-300 max-w-2xl">{{ $slider->subtitle }}</p>
                         @endif
-                        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
                             @if ($slider->button_text && $slider->button_link)
-                                <x-button :href="\App\Support\LocalizedUrl::link($slider->button_link)" variant="inverted">{{ $slider->button_text }}</x-button>
+                                <x-button :href="\App\Support\LocalizedUrl::link($slider->button_link)" variant="gold">{{ $slider->button_text }}</x-button>
                             @else
-                                <x-button :href="$heroButtons['url']" variant="inverted">{{ $heroButtons['label'] }}</x-button>
+                                <x-button :href="$heroButtons['url']" variant="gold">{{ $heroButtons['label'] }}</x-button>
                             @endif
                             @if ($settings->whatsapp_url && $heroButtons['whatsapp'])
                                 <x-button :href="$settings->whatsapp_url" variant="outline-light" data-wa-track target="_blank" rel="noopener noreferrer">
@@ -102,11 +103,12 @@
                         </div>
                     </div>
                 @empty
-                    <div class="hero-rise max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-                        <h1 class="text-hero font-bold ltr:tracking-tight break-words">{{ \App\Support\HomeSections::heroTitle() }}</h1>
-                        <p class="mt-5 text-base sm:text-lg text-stone-300">{{ \App\Support\HomeSections::heroSubtitle() }}</p>
-                        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-                            <x-button :href="$heroButtons['url']" variant="inverted">{{ $heroButtons['label'] }}</x-button>
+                    <div class="hero-rise max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-32 sm:pb-20 text-start">
+                        <p class="text-sm font-bold text-gold-400 ltr:text-xs ltr:tracking-[0.14em]">{{ __('site.meta.site_name') }}</p>
+                        <h1 class="mt-3 max-w-3xl text-hero font-bold ltr:tracking-tight break-words">{{ \App\Support\HomeSections::heroTitle() }}</h1>
+                        <p class="mt-5 text-base sm:text-lg text-stone-300 max-w-2xl">{{ \App\Support\HomeSections::heroSubtitle() }}</p>
+                        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+                            <x-button :href="$heroButtons['url']" variant="gold">{{ $heroButtons['label'] }}</x-button>
                             @if ($settings->whatsapp_url && $heroButtons['whatsapp'])
                                 <x-button :href="$settings->whatsapp_url" variant="outline-light" data-wa-track target="_blank" rel="noopener noreferrer">
                                     <x-social-icon network="whatsapp" class="h-4 w-4" /> {{ __('site.common.whatsapp_us') }}
@@ -127,16 +129,17 @@
         @if ($sliders->count() > 1)
             <div class="relative flex items-center justify-center gap-1 pb-6">
                 @foreach ($sliders->values() as $index => $slider)
-                    <button type="button" @click="go({{ $index }})" class="group h-11 w-11 flex items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal" :aria-current="active === {{ $index }} ? 'true' : 'false'" aria-label="{{ __('site.common.go_to_slide', ['number' => $index + 1]) }}">
+                    <button type="button" @click="go({{ $index }})" class="group h-11 w-11 flex items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-night" :aria-current="active === {{ $index }} ? 'true' : 'false'" aria-label="{{ __('site.common.go_to_slide', ['number' => $index + 1]) }}">
                         <span class="h-2.5 w-2.5 rounded-full transition-colors" :class="active === {{ $index }} ? 'bg-cream' : 'bg-stone-500 group-hover:bg-stone-300'"></span>
                     </button>
                 @endforeach
-                <button type="button" @click="playing ? stop() : play()" class="ms-2 h-11 w-11 flex items-center justify-center rounded-full text-cream hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal" :aria-label="playing ? @js(__('site.common.pause_slideshow')) : @js(__('site.common.play_slideshow'))">
+                <button type="button" @click="playing ? stop() : play()" class="ms-2 h-11 w-11 flex items-center justify-center rounded-full text-cream hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-night" :aria-label="playing ? @js(__('site.common.pause_slideshow')) : @js(__('site.common.play_slideshow'))">
                     <svg x-show="playing" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
                     <svg x-show="! playing" x-cloak class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
                 </button>
             </div>
         @endif
+        <x-motif.sadu-band class="relative" />
     </section>
 
     {!! $sections !!}

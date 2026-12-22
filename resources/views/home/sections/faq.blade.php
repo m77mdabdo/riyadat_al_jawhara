@@ -1,7 +1,7 @@
 {{-- FAQ --}}
 @if ($faqs->isNotEmpty())
     <section x-reveal class="py-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-section-heading :title="__('site.home.faq')" class="mb-12" />
+        <x-section-heading :eyebrow="__('site.home.eyebrow_faq')" :title="__('site.home.faq')" class="mb-12" />
         <div class="space-y-3">
             @foreach ($faqs as $faq)
                 <div x-data="{ open: false }" class="rounded-lg border border-stone-200 bg-white">

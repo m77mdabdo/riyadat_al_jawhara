@@ -77,6 +77,18 @@ return [
     ],
 
     'home' => [
+        // Short label above each home section title (design system: Section heading).
+        'eyebrow_services' => 'ما نقدمه',
+        'eyebrow_stones' => 'الأحجار',
+        'eyebrow_categories' => 'الفئات',
+        'eyebrow_projects' => 'مشاريعنا',
+        'eyebrow_why' => 'ما يميزنا',
+        'eyebrow_process' => 'طريقة عملنا',
+        'eyebrow_journey' => 'من المحجر إليك',
+        'eyebrow_testimonials' => 'بكلماتهم',
+        'eyebrow_heritage' => 'إلهام سعودي',
+        'eyebrow_faq' => 'قبل أن تبدأ',
+        'eyebrow_cta' => 'عرض سعر مجاني',
         // Hero heading when there are no slides (empty = site name / tagline).
         'hero_title' => '',
         'hero_subtitle' => '',
@@ -291,6 +303,8 @@ return [
         'form_city' => 'المدينة',
         'form_service' => 'الخدمة المطلوبة',
         'form_stone_type' => 'نوع الحجر (اختياري)',
+        'form_area_m2' => 'المساحة التقريبية بالمتر المربع (اختياري)',
+        'form_area_m2_hint' => 'يكفي رقم تقريبي، ويساعدنا على إرسال سعر أدق في أول رد.',
         'form_message' => 'رسالتك',
         'choose_service' => 'اختر خدمة',
         'choose_stone_type' => 'اختر نوع الحجر',
@@ -330,6 +344,7 @@ return [
             'phone' => 'الهاتف',
             'email' => 'البريد الإلكتروني',
             'city' => 'المدينة',
+            'area' => 'المساحة (م²)',
             'service' => 'الخدمة',
             'stone_type' => 'الحجر',
             'project' => 'المشروع',
