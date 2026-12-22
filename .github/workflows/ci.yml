@@ -4,6 +4,8 @@ on:
   push:
     branches: [main, 'fix/**', 'feature/**', 'upgrade/**', 'refactor/**']
   pull_request:
+  schedule:
+    - cron: '17 5 * * 1'   # Mondays: re-check dependencies for new advisories
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -97,3 +99,26 @@ jobs:
         run: |
           php artisan config:clear
           php artisan test
+
+  dependency-audit:
+    name: Known vulnerabilities (Composer + npm)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      # Reads composer.lock against the security advisories database; fails on any known advisory.
+      - name: Composer audit
+        run: composer audit --locked --no-interaction
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Only the packages shipped in the built site matter here.
+      - name: npm audit
+        run: npm audit --omit=dev --audit-level=moderate

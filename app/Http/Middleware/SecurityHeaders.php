@@ -45,6 +45,12 @@ class SecurityHeaders
             $headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
         }
 
+        // Do not advertise the PHP version (expose_php is on at many hosts).
+        $response->headers->remove('X-Powered-By');
+        if (! app()->runningInConsole()) {
+            header_remove('X-Powered-By');
+        }
+
         foreach ($headers as $name => $value) {
             if (! $response->headers->has($name)) {
                 $response->headers->set($name, $value);

@@ -9,6 +9,8 @@
         $useVideo = ! $hasSlideImages && ! \App\Support\SiteImages::exists('hero') && \App\Support\HomeSections::videoAllowed();
         $heroButtons = \App\Support\HomeSections::heroButtons();
         $firstSlideImage = $slideImages->get(0);
+        $slideSrcsets = $sliders->values()->filter(fn ($slider) => $slider->heroImageUrl())->values()->map(fn ($slider) => $slider->heroImageSrcset());
+        $firstSlideSrcset = $slideSrcsets->get(0);
         // Hero background when a slide has no image of its own: the curated
         // stock hero (config/site-images.php), else the original poster.
         $heroFallback = \App\Support\SiteImages::url('hero', asset('images/hero-poster.webp'));
@@ -18,7 +20,7 @@
     @push('head')
         {{-- LCP image: responsive preload so phones fetch the 640/1024 rendition. --}}
         @if ($firstSlideImage || ! $heroSrcset)
-            <link rel="preload" as="image" href="{{ $firstSlideImage ?? $heroFallback }}" fetchpriority="high">
+            <link rel="preload" as="image" href="{{ $firstSlideImage ?? $heroFallback }}" @if ($firstSlideSrcset) imagesrcset="{{ $firstSlideSrcset }}" imagesizes="100vw" @endif fetchpriority="high">
         @else
             <link rel="preload" as="image" href="{{ $heroFallback }}" imagesrcset="{{ $heroSrcset }}" imagesizes="100vw" fetchpriority="high">
         @endif
@@ -70,7 +72,7 @@
                 </template>
             @endif
             @foreach ($slideImages as $index => $imageUrl)
-                <img src="{{ $imageUrl }}" alt="" width="1920" height="1080" decoding="async" x-show="active === {{ $index }}" x-transition:enter="transition-opacity duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" @if ($index === 0) fetchpriority="high" @else x-cloak loading="lazy" @endif class="hero-push absolute inset-0 h-full w-full object-cover saturate-[0.92] contrast-[1.03] sepia-[0.04]">
+                <img src="{{ $imageUrl }}" @if ($slideSrcsets->get($index)) srcset="{{ $slideSrcsets->get($index) }}" sizes="100vw" @endif alt="" width="1920" height="1080" decoding="async" x-show="active === {{ $index }}" x-transition:enter="transition-opacity duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" @if ($index === 0) fetchpriority="high" @else x-cloak loading="lazy" @endif class="hero-push absolute inset-0 h-full w-full object-cover saturate-[0.92] contrast-[1.03] sepia-[0.04]">
             @endforeach
             <div class="absolute inset-0 bg-gradient-to-t {{ \App\Support\HomeSections::overlay() }}"></div>
         </div>

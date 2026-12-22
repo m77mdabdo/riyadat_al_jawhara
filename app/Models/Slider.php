@@ -63,6 +63,34 @@ class Slider extends Model implements HasMedia, HasPublicUrl
         $this->addMediaConversion('thumb')->nonQueued()->width(400)->height(300);
         $this->addMediaConversion('medium')->nonQueued()->width(1200)->height(700);
         $this->addMediaConversion('hero')->nonQueued()->fit(Fit::Max, 1920, 1080)->format('webp')->quality(80);
+        // Smaller copies so phones and tablets don't download the 1920px hero.
+        foreach (self::HERO_WIDTHS as $name => $width) {
+            $this->addMediaConversion($name)->nonQueued()->fit(Fit::Max, $width, $width)->format('webp')->quality(78);
+        }
+    }
+
+    /** Responsive hero copies: conversion name => max width. */
+    public const HERO_WIDTHS = ['hero-640' => 640, 'hero-1024' => 1024, 'hero-1440' => 1440];
+
+    /**
+     * srcset for this slide's hero, built only from copies that exist, so
+     * images uploaded before these conversions keep working until
+     * media-library:regenerate is run. Null when there is nothing to offer.
+     */
+    public function heroImageSrcset(): ?string
+    {
+        $media = $this->getFirstMedia('image');
+
+        if (! $media || ! $media->hasGeneratedConversion('hero')) {
+            return null;
+        }
+
+        $sources = collect(self::HERO_WIDTHS)
+            ->filter(fn (int $width, string $name) => $media->hasGeneratedConversion($name))
+            ->map(fn (int $width, string $name) => $media->getUrl($name).' '.$width.'w')
+            ->push($media->getUrl('hero').' 1920w');
+
+        return $sources->count() > 1 ? $sources->implode(', ') : null;
     }
 
     /**

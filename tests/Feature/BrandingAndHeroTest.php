@@ -155,4 +155,33 @@ class BrandingAndHeroTest extends TestCase
 
         $this->assertSame($media->getUrl(), $slider->fresh()->heroImageUrl());
     }
+
+    public function test_slide_hero_offers_smaller_copies_to_phones(): void
+    {
+        $slider = Slider::create(['title_en' => 'First', 'title_ar' => 'الأولى', 'is_active' => true, 'order' => 1]);
+        $media = $slider->addMedia(UploadedFile::fake()->image('wide.jpg', 2400, 1350))->toMediaCollection('image');
+
+        $srcset = $slider->fresh()->heroImageSrcset();
+        $this->assertSame(
+            $media->getUrl('hero-640').' 640w, '.$media->getUrl('hero-1024').' 1024w, '.$media->getUrl('hero-1440').' 1440w, '.$media->getUrl('hero').' 1920w',
+            $srcset,
+        );
+
+        $html = $this->get(route('home'))->getContent();
+        $this->assertStringContainsString('srcset="'.$srcset.'" sizes="100vw"', $html);
+        $this->assertStringContainsString('imagesrcset="'.$srcset.'" imagesizes="100vw"', $html);
+    }
+
+    public function test_slide_uploaded_before_the_small_copies_keeps_a_single_source(): void
+    {
+        $slider = Slider::create(['title_en' => 'Old', 'title_ar' => 'قديم', 'is_active' => true]);
+        $media = $slider->addMedia(UploadedFile::fake()->image('old.jpg', 1920, 1080))->toMediaCollection('image');
+        foreach (array_keys(Slider::HERO_WIDTHS) as $name) {
+            $media->markAsConversionNotGenerated($name);
+        }
+        $media->save();
+
+        $this->assertNull($slider->fresh()->heroImageSrcset());
+        $this->assertStringNotContainsString('srcset=""', $this->get(route('home'))->getContent());
+    }
 }
