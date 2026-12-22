@@ -18,7 +18,7 @@ class ExportLeadsCsv
 {
     public const HEADERS = [
         'ID', 'Received', 'Name', 'Phone', 'Email', 'City', 'Service', 'Stone type', 'Project',
-        'Message', 'Status', 'Assigned to', 'Follow-up date', 'Source', 'Language', 'Consent at',
+        'Message', 'Status', 'Assigned to', 'Follow-up date', 'Source', 'Language', 'Consent at', 'Area (m2)',
     ];
 
     /**
@@ -67,6 +67,7 @@ class ExportLeadsCsv
             LeadSource::labelFor($lead->source, 'en'),
             $lead->locale,
             $lead->consented_at?->format('Y-m-d H:i'),
+            $lead->area_m2,
         ];
     }
 

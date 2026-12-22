@@ -48,7 +48,7 @@
                         <a href="{{ $link['url'] }}"
                            @if ($link['active']) aria-current="page" @endif
                            @if ($link['new_tab']) target="_blank" rel="noopener noreferrer" @endif
-                           class="whitespace-nowrap text-sm font-medium transition-colors {{ $link['active'] ? 'text-charcoal border-b-2 border-charcoal pb-1' : 'text-stone-600 hover:text-charcoal' }}">
+                           class="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors {{ $link['active'] ? 'text-charcoal shadow-[inset_0_-2px_0_theme(colors.gold.600)]' : 'text-stone-600 hover:text-charcoal' }}">
                             @if ($link['icon'] ?? null)<x-dynamic-component :component="$link['icon']" class="inline h-4 w-4 me-1 align-[-0.125em]" aria-hidden="true" />@endif{{ $link['label'] }}
                         </a>
                     @endif

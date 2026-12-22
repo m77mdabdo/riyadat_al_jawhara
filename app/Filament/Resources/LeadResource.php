@@ -77,6 +77,11 @@ class LeadResource extends Resource
                             ->maxLength(255),
                         Forms\Components\TextInput::make('city')
                             ->maxLength(255),
+                        Forms\Components\TextInput::make('area_m2')
+                            ->label(__('Area (m²)'))
+                            ->integer()
+                            ->minValue(1)
+                            ->maxValue(1000000),
                     ])->columns(2),
 
                 Forms\Components\Section::make(__('Request'))
@@ -132,6 +137,7 @@ class LeadResource extends Resource
                             ->url(fn (Lead $record): ?string => $record->email ? 'mailto:'.$record->email : null)
                             ->copyable(),
                         Infolists\Components\TextEntry::make('city')->placeholder('—'),
+                        Infolists\Components\TextEntry::make('area_m2')->label(__('Area (m²)'))->numeric()->placeholder('—'),
                     ])->columns(4),
 
                 Infolists\Components\Section::make(__('Request'))
@@ -176,6 +182,7 @@ class LeadResource extends Resource
                 Tables\Columns\TextColumn::make('phone')->searchable(),
                 Tables\Columns\TextColumn::make('email')->searchable()->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('city')->toggleable(),
+                Tables\Columns\TextColumn::make('area_m2')->label(__('Area (m²)'))->numeric()->sortable()->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('service.'.Localized::column('name'))->label(__('Service'))->toggleable(),
                 Tables\Columns\TextColumn::make('stoneType.'.Localized::column('name'))->label(__('Stone'))->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('project.'.Localized::column('title'))->label(__('Project'))->limit(30)->toggleable(isToggledHiddenByDefault: true),

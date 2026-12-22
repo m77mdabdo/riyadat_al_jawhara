@@ -77,6 +77,18 @@ return [
     ],
 
     'home' => [
+        // Short label above each home section title (design system: Section heading).
+        'eyebrow_services' => 'What we do',
+        'eyebrow_stones' => 'Stones',
+        'eyebrow_categories' => 'Categories',
+        'eyebrow_projects' => 'Portfolio',
+        'eyebrow_why' => 'What sets us apart',
+        'eyebrow_process' => 'How we work',
+        'eyebrow_journey' => 'Quarry to site',
+        'eyebrow_testimonials' => 'In their words',
+        'eyebrow_heritage' => 'Saudi inspiration',
+        'eyebrow_faq' => 'Before you start',
+        'eyebrow_cta' => 'Free quote',
         // Hero heading when there are no slides (empty = site name / tagline).
         'hero_title' => '',
         'hero_subtitle' => '',
@@ -291,6 +303,8 @@ return [
         'form_city' => 'City',
         'form_service' => 'Service Needed',
         'form_stone_type' => 'Stone Type (optional)',
+        'form_area_m2' => 'Approximate area in m² (optional)',
+        'form_area_m2_hint' => 'A rough figure is enough; it lets our first reply carry a price.',
         'form_message' => 'Your Message',
         'choose_service' => 'Choose a service',
         'choose_stone_type' => 'Choose a stone type',
@@ -330,6 +344,7 @@ return [
             'phone' => 'Phone',
             'email' => 'Email',
             'city' => 'City',
+            'area' => 'Area (m²)',
             'service' => 'Service',
             'stone_type' => 'Stone',
             'project' => 'Project',

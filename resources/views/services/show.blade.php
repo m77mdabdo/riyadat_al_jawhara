@@ -6,7 +6,7 @@
                     <x-media-image :model="$service" :alt="$service->name" :eager="true" sizes="(min-width: 1024px) 960px, 100vw" class="h-full w-full" />
                 </div>
             @endif
-            <div class="h-14 w-14 rounded-lg bg-charcoal flex items-center justify-center mb-6">
+            <div class="h-14 w-14 rounded-lg bg-night flex items-center justify-center mb-6">
                 <x-dynamic-component :component="$service->safe_icon" class="h-7 w-7 text-cream" aria-hidden="true" />
             </div>
             <h1 class="text-page-title font-bold text-charcoal">{{ $service->name }}</h1>

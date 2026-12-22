@@ -32,6 +32,7 @@ class Lead extends Model
         'stone_type_id',
         'project_id',
         'city',
+        'area_m2',
         'message',
         'status',
         'assigned_to',

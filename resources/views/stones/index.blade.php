@@ -96,7 +96,7 @@
                     @if ($filterOptions->has($type))
                         <div>
                             <label for="filter-{{ $param }}" class="block text-sm font-medium text-charcoal mb-1">{{ __('site.stones.'.$param) }}</label>
-                            <select name="{{ $param }}" id="filter-{{ $param }}" onchange="this.form.submit()" class="w-full min-h-11 rounded-md border-stone-300 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:border-charcoal focus:ring-charcoal">
+                            <select name="{{ $param }}" id="filter-{{ $param }}" onchange="this.form.submit()" class="w-full min-h-11 rounded-md border-stone-500 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:border-charcoal focus:ring-charcoal">
                                 <option value="">{{ __('site.stones.any') }}</option>
                                 @foreach ($filterOptions->get($type) as $option)
                                     <option value="{{ $option->slug }}" @selected($activeFilters[$param] === $option->slug)>{{ $option->name }}</option>
@@ -109,7 +109,7 @@
                 @if ($originOptions->isNotEmpty())
                     <div>
                         <label for="filter-origin" class="block text-sm font-medium text-charcoal mb-1">{{ __('site.stones.origin_type') }}</label>
-                        <select name="origin" id="filter-origin" onchange="this.form.submit()" class="w-full min-h-11 rounded-md border-stone-300 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:border-charcoal focus:ring-charcoal">
+                        <select name="origin" id="filter-origin" onchange="this.form.submit()" class="w-full min-h-11 rounded-md border-stone-500 px-3 py-2.5 text-base sm:text-sm text-charcoal focus:border-charcoal focus:ring-charcoal">
                             <option value="">{{ __('site.stones.any') }}</option>
                             @foreach ($originOptions as $originOption)
                                 <option value="{{ $originOption }}" @selected($activeFilters['origin'] === $originOption)>{{ __('site.common.'.$originOption) }}</option>
@@ -129,16 +129,14 @@
 
         <p class="sr-only" role="status">{{ __('site.stones.results_count', ['count' => $stoneTypes->count()]) }}</p>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
             @forelse ($stoneTypes as $index => $stoneType)
-                <button type="button" @click="active = {{ $index }}; if ($refs.preview && $refs.preview.getBoundingClientRect().top < 80) $refs.preview.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })" class="group block rounded-xl overflow-hidden border text-start transition-all" :class="active === {{ $index }} ? 'border-charcoal shadow-lg -translate-y-1' : 'border-stone-200 bg-white hover:shadow-lg hover:-translate-y-1'" :aria-pressed="active === {{ $index }}">
-                    <div class="aspect-square bg-stone-200 overflow-hidden">
-                        <x-media-image :model="$stoneType" conversion="thumb" :alt="$stoneType->name" class="h-full w-full" img-class="group-hover:scale-105 transition-transform duration-500" />
-                    </div>
-                    <div class="p-4">
-                        <h2 class="font-semibold text-charcoal text-sm break-words">{{ $stoneType->name }}</h2>
+                <button type="button" @click="active = {{ $index }}; if ($refs.preview && $refs.preview.getBoundingClientRect().top < 80) $refs.preview.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })" class="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-stone-100 text-start text-cream ring-offset-2 ring-offset-cream transition-all motion-reduce:transition-none" :class="active === {{ $index }} ? 'ring-2 ring-gold-600 shadow-lg' : 'hover:shadow-lg'" :aria-pressed="active === {{ $index }}">
+                    <x-media-image :model="$stoneType" conversion="thumb" :alt="$stoneType->name" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" class="h-full w-full" img-class="group-hover:scale-[1.06] transition-transform duration-700 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 via-night/55 to-transparent px-4 pb-4 pt-12">
+                        <h2 class="font-bold text-base leading-snug break-words [unicode-bidi:plaintext]">{{ $stoneType->name }}</h2>
                         @if ($stoneType->origin)
-                            <p class="text-sm sm:text-xs text-stone-600 mt-1">{{ $stoneType->origin }}</p>
+                            <p class="mt-0.5 text-sm text-stone-300 break-words">{{ $stoneType->origin }}</p>
                         @endif
                     </div>
                 </button>

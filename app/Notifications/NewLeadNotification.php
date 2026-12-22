@@ -157,6 +157,7 @@ class NewLeadNotification extends Notification implements ShouldQueue
             __('site.mail.lead.phone') => $lead->phone,
             __('site.mail.lead.email') => $lead->email,
             __('site.mail.lead.city') => $lead->city,
+            __('site.mail.lead.area') => $lead->area_m2 ? number_format($lead->area_m2).' m²' : null,
             __('site.mail.lead.service') => $lead->service?->name,
             __('site.mail.lead.stone_type') => $lead->stoneType?->name,
             __('site.mail.lead.project') => $lead->project?->title,

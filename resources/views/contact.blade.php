@@ -36,21 +36,21 @@
 
                 <div>
                     <label for="name" class="block text-sm font-medium text-charcoal mb-1">{{ __('site.contact.form_name') }}</label>
-                    <input type="text" name="name" id="name" autocomplete="name" value="{{ old('name') }}" @error('name') aria-invalid="true" aria-describedby="name-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('name') border-red-400 @else border-stone-300 @enderror">
+                    <input type="text" name="name" id="name" autocomplete="name" value="{{ old('name') }}" @error('name') aria-invalid="true" aria-describedby="name-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('name') border-red-400 @else border-stone-500 @enderror">
                     @error('name') <p id="name-error" class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                         <label for="phone" class="block text-sm font-medium text-charcoal mb-1">{{ __('site.contact.form_phone') }}</label>
-                        <input type="tel" name="phone" id="phone" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="phone-hint @error('phone') phone-error @enderror" @error('phone') aria-invalid="true" @enderror value="{{ old('phone') }}" class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('phone') border-red-400 @else border-stone-300 @enderror">
+                        <input type="tel" name="phone" id="phone" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="phone-hint @error('phone') phone-error @enderror" @error('phone') aria-invalid="true" @enderror value="{{ old('phone') }}" class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('phone') border-red-400 @else border-stone-500 @enderror">
                         <p id="phone-hint" class="mt-1 text-sm sm:text-xs text-stone-600">{{ __('site.contact.phone_hint') }} <bdi dir="ltr">+966 5X XXX XXXX</bdi></p>
                         @error('phone') <p id="phone-error" class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     @if (\App\Support\ContactForm::shows('email'))
                     <div>
                         <label for="email" class="block text-sm font-medium text-charcoal mb-1">{{ \App\Support\ContactForm::label('email', __('site.contact.form_email')) }}</label>
-                        <input type="email" name="email" id="email" @if (\App\Support\ContactForm::requires('email')) required @endif autocomplete="email" dir="ltr" value="{{ old('email') }}" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('email') border-red-400 @else border-stone-300 @enderror">
+                        <input type="email" name="email" id="email" @if (\App\Support\ContactForm::requires('email')) required @endif autocomplete="email" dir="ltr" value="{{ old('email') }}" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('email') border-red-400 @else border-stone-500 @enderror">
                         @error('email') <p id="email-error" class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     @endif
@@ -60,14 +60,14 @@
                     @if (\App\Support\ContactForm::shows('city'))
                     <div>
                         <label for="city" class="block text-sm font-medium text-charcoal mb-1">{{ \App\Support\ContactForm::label('city', __('site.contact.form_city')) }}</label>
-                        <input type="text" name="city" id="city" @if (\App\Support\ContactForm::requires('city')) required @endif autocomplete="address-level2" value="{{ old('city') }}" @error('city') aria-invalid="true" aria-describedby="city-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('city') border-red-400 @else border-stone-300 @enderror">
+                        <input type="text" name="city" id="city" @if (\App\Support\ContactForm::requires('city')) required @endif autocomplete="address-level2" value="{{ old('city') }}" @error('city') aria-invalid="true" aria-describedby="city-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('city') border-red-400 @else border-stone-500 @enderror">
                         @error('city') <p id="city-error" class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     @endif
                     @if (\App\Support\ContactForm::shows('service_id'))
                     <div>
                         <label for="service_id" class="block text-sm font-medium text-charcoal mb-1">{{ \App\Support\ContactForm::label('service_id', __('site.contact.form_service')) }}</label>
-                        <select name="service_id" id="service_id" @if (\App\Support\ContactForm::requires('service_id')) required @endif @error('service_id') aria-invalid="true" aria-describedby="service_id-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('service_id') border-red-400 @else border-stone-300 @enderror">
+                        <select name="service_id" id="service_id" @if (\App\Support\ContactForm::requires('service_id')) required @endif @error('service_id') aria-invalid="true" aria-describedby="service_id-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('service_id') border-red-400 @else border-stone-500 @enderror">
                             <option value="">{{ __('site.contact.choose_service') }}</option>
                             @foreach ($services as $service)
                                 <option value="{{ $service->id }}" @selected(old('service_id', $selectedServiceId) == $service->id)>{{ $service->name }}</option>
@@ -78,10 +78,11 @@
                     @endif
                 </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 @if (\App\Support\ContactForm::shows('stone_type_id'))
                 <div>
                     <label for="stone_type_id" class="block text-sm font-medium text-charcoal mb-1">{{ \App\Support\ContactForm::label('stone_type_id', __('site.contact.form_stone_type')) }}</label>
-                    <select name="stone_type_id" id="stone_type_id" @if (\App\Support\ContactForm::requires('stone_type_id')) required @endif @error('stone_type_id') aria-invalid="true" aria-describedby="stone_type_id-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('stone_type_id') border-red-400 @else border-stone-300 @enderror">
+                    <select name="stone_type_id" id="stone_type_id" @if (\App\Support\ContactForm::requires('stone_type_id')) required @endif @error('stone_type_id') aria-invalid="true" aria-describedby="stone_type_id-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('stone_type_id') border-red-400 @else border-stone-500 @enderror">
                         <option value="">{{ __('site.contact.choose_stone_type') }}</option>
                         @foreach ($stoneTypes as $stoneType)
                             <option value="{{ $stoneType->id }}" @selected(old('stone_type_id', $selectedStoneTypeId) == $stoneType->id)>{{ $stoneType->name }}</option>
@@ -90,18 +91,27 @@
                     @error('stone_type_id') <p id="stone_type_id-error" class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
                 @endif
+                @if (\App\Support\ContactForm::shows('area_m2'))
+                <div>
+                    <label for="area_m2" class="block text-sm font-medium text-charcoal mb-1">{{ \App\Support\ContactForm::label('area_m2', __('site.contact.form_area_m2')) }}</label>
+                    <input type="text" name="area_m2" id="area_m2" inputmode="numeric" dir="ltr" autocomplete="off" @if (\App\Support\ContactForm::requires('area_m2')) required @endif value="{{ old('area_m2') }}" aria-describedby="area_m2-hint @error('area_m2') area_m2-error @enderror" @error('area_m2') aria-invalid="true" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base text-start rtl:text-right focus:border-charcoal focus:ring-charcoal @error('area_m2') border-red-400 @else border-stone-500 @enderror">
+                    <p id="area_m2-hint" class="mt-1 text-sm text-stone-600">{{ __('site.contact.form_area_m2_hint') }}</p>
+                    @error('area_m2') <p id="area_m2-error" class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                </div>
+                @endif
+                </div>
 
                 @if (\App\Support\ContactForm::shows('message'))
                 <div>
                     <label for="message" class="block text-sm font-medium text-charcoal mb-1">{{ \App\Support\ContactForm::label('message', __('site.contact.form_message')) }}</label>
-                    <textarea name="message" id="message" @if (\App\Support\ContactForm::requires('message')) required @endif rows="4" @error('message') aria-invalid="true" aria-describedby="message-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('message') border-red-400 @else border-stone-300 @enderror">{{ old('message') }}</textarea>
+                    <textarea name="message" id="message" @if (\App\Support\ContactForm::requires('message')) required @endif rows="4" @error('message') aria-invalid="true" aria-describedby="message-error" @enderror class="w-full min-h-11 rounded-md px-3 py-2.5 text-base focus:border-charcoal focus:ring-charcoal @error('message') border-red-400 @else border-stone-500 @enderror">{{ old('message') }}</textarea>
                     @error('message') <p id="message-error" class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
                 @endif
 
                 <div>
                     <label for="consent" class="flex min-h-11 items-start gap-3 text-sm text-stone-700 leading-prose cursor-pointer">
-                        <input type="checkbox" name="consent" id="consent" value="1" @checked(old('consent')) @error('consent') aria-invalid="true" aria-describedby="consent-error" @enderror class="mt-1 h-5 w-5 shrink-0 rounded text-charcoal focus:ring-charcoal @error('consent') border-red-400 @else border-stone-300 @enderror">
+                        <input type="checkbox" name="consent" id="consent" value="1" @checked(old('consent')) @error('consent') aria-invalid="true" aria-describedby="consent-error" @enderror class="mt-1 h-5 w-5 shrink-0 rounded text-charcoal focus:ring-charcoal @error('consent') border-red-400 @else border-stone-500 @enderror">
                         @php
                             // The label is editable in the dashboard: escape all of it,
                             // then put back only our own link markup at :link.

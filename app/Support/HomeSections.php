@@ -25,9 +25,9 @@ class HomeSections
 
     /** Hero overlay strength => gradient classes (the medium one is the built-in look). */
     public const OVERLAYS = [
-        'light' => 'from-charcoal/75 to-charcoal/25',
-        'medium' => 'from-charcoal/90 to-charcoal/40',
-        'strong' => 'from-charcoal/95 to-charcoal/60',
+        'light' => 'from-night/80 via-night/45 to-night/20',
+        'medium' => 'from-night/90 via-night/60 to-night/30',
+        'strong' => 'from-night/95 via-night/70 to-night/45',
     ];
 
     /** Background textures offered for the closing call-to-action band. */

@@ -1,7 +1,7 @@
 {{-- Stats: Settings-driven only, hidden when no figure is set --}}
 @php $stats = $settings->stats(); @endphp
 @if ($stats !== [])
-    <section class="bg-charcoal text-cream py-16" aria-label="{{ __('site.home.stats_title') }}">
+    <section class="bg-night text-cream py-16" aria-label="{{ __('site.home.stats_title') }}">
         <dl @class([
             'max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 text-center',
             'grid-cols-2 lg:grid-cols-4' => count($stats) >= 3,

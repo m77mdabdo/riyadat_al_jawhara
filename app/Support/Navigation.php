@@ -48,6 +48,12 @@ final class Navigation
         'contact' => 'contact',
     ];
 
+    /** Built-in header: six links; the rest live in the footer and the phone menu. */
+    public const HEADER_ROUTES = ['home', 'stones.index', 'services.index', 'projects.index', 'gallery', 'about'];
+
+    /** Pages kept reachable on phones even when the header leaves them out. */
+    private const SECONDARY_ROUTES = ['blog.index', 'faq', 'contact'];
+
     /** Pages a menu item may point to, besides the built-in menu ones. */
     private const EXTRA_ROUTES = [
         'search' => 'site.search.title',
@@ -80,7 +86,7 @@ final class Navigation
      */
     public static function main(): array
     {
-        return self::withActive(self::menu(MenuLocation::Header) ?? self::builtIn());
+        return self::withActive(self::menu(MenuLocation::Header) ?? self::builtIn(self::HEADER_ROUTES));
     }
 
     /**
@@ -91,8 +97,17 @@ final class Navigation
     public static function mobile(): array
     {
         $items = self::menu(MenuLocation::Mobile);
+        if ($items !== null) {
+            return self::withActive($items);
+        }
 
-        return $items !== null ? self::withActive($items) : self::main();
+        // Follows the header, plus blog, FAQ and contact when the header
+        // leaves them out, so they stay one tap away on a phone.
+        $links = self::menu(MenuLocation::Header) ?? self::builtIn(self::HEADER_ROUTES);
+        $present = array_filter(array_column($links, 'route'));
+        $missing = array_values(array_diff(self::SECONDARY_ROUTES, $present));
+
+        return self::withActive([...$links, ...self::builtIn($missing)]);
     }
 
     /**
@@ -148,12 +163,16 @@ final class Navigation
     }
 
     /**
+     * @param  list<string>|null  $only  route names to keep, in ITEMS order
      * @return list<array{route: ?string, url: string, label: string, active: bool, new_tab: bool, children: list<array<string, mixed>>}>
      */
-    private static function builtIn(): array
+    private static function builtIn(?array $only = null): array
     {
         $links = [];
         foreach (self::ITEMS as $route => $key) {
+            if ($only !== null && ! in_array($route, $only, true)) {
+                continue;
+            }
             $links[] = ['route' => $route, 'url' => route($route), 'label' => __("site.nav.{$key}"), 'active' => false, 'new_tab' => false, 'icon' => null, 'children' => []];
         }
 

@@ -9,6 +9,14 @@ use Illuminate\Validation\Rule;
 
 class StoreLeadRequest extends FormRequest
 {
+    /** Arabic-Indic and Persian digits → 0-9. */
+    private const DIGITS = [
+        '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+        '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+        '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+        '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+    ];
+
     public function authorize(): bool
     {
         return true;
@@ -33,6 +41,7 @@ class StoreLeadRequest extends FormRequest
             // Only records currently shown on the site may be referenced.
             'service_id' => [$presence('service_id'), Rule::exists('services', 'id')->where('is_active', true)],
             'stone_type_id' => [$presence('stone_type_id'), Rule::exists('stone_types', 'id')->where('is_active', true)],
+            'area_m2' => [$presence('area_m2'), 'integer', 'min:1', 'max:1000000'],
             'project_id' => ['nullable', Rule::exists('projects', 'id')->where('is_active', true)],
             'message' => [$presence('message'), 'string', 'max:2000'],
             'consent' => ['accepted'],
@@ -53,14 +62,14 @@ class StoreLeadRequest extends FormRequest
             }
         }
 
+        if (is_string($this->input('area_m2'))) {
+            $area = trim(strtr($this->input('area_m2'), self::DIGITS));
+            $this->merge(['area_m2' => $area === '' ? null : $area]);
+        }
+
         if (is_string($this->input('phone'))) {
             $this->merge([
-                'phone' => trim(strtr($this->input('phone'), [
-                    '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
-                    '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
-                    '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
-                    '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
-                ])),
+                'phone' => trim(strtr($this->input('phone'), self::DIGITS)),
             ]);
         }
     }

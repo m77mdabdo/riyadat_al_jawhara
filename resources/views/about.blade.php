@@ -23,7 +23,7 @@
         <section class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
             @if ($settings->vision)
                 <div class="rounded-xl border border-stone-200 bg-white p-8">
-                    <div class="h-11 w-11 rounded-lg bg-charcoal text-gold-400 flex items-center justify-center mb-4">
+                    <div class="h-11 w-11 rounded-lg bg-night text-gold-400 flex items-center justify-center mb-4">
                         <x-heroicon-o-eye class="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h2 class="text-xl font-bold text-charcoal mb-2">{{ __('site.about.our_vision') }}</h2>
@@ -32,7 +32,7 @@
             @endif
             @if ($settings->mission)
                 <div class="rounded-xl border border-stone-200 bg-white p-8">
-                    <div class="h-11 w-11 rounded-lg bg-charcoal text-gold-400 flex items-center justify-center mb-4">
+                    <div class="h-11 w-11 rounded-lg bg-night text-gold-400 flex items-center justify-center mb-4">
                         <x-heroicon-o-flag class="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h2 class="text-xl font-bold text-charcoal mb-2">{{ __('site.about.our_mission') }}</h2>
