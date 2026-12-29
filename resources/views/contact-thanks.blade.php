@@ -11,7 +11,6 @@
     <section class="py-16 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="rounded-xl border border-sand-200 bg-white p-6 sm:p-8">
             <h2 class="text-section-title font-bold text-charcoal">{{ __('site.contact.thanks_next') }}</h2>
-            <x-motif.najdi-band variant="underline" class="mt-3" />
             <ol class="mt-6 space-y-4">
                 @foreach (__('site.contact.thanks_steps') as $index => $step)
                     <li class="flex items-start gap-4">

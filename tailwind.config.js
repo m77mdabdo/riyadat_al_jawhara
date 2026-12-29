@@ -98,10 +98,17 @@ export default {
             },
             // Self-hosted via @fontsource (resources/css/app.css); no font CDN.
             fontFamily: {
-                sans: ['"Inter Variable"', 'Inter', ...defaultTheme.fontFamily.sans],
-                arabic: ['"Cairo Variable"', 'Cairo', ...defaultTheme.fontFamily.sans],
-                'display-ar': ['"Reem Kufi"', '"Cairo Variable"', ...defaultTheme.fontFamily.sans],
-                'display-en': ['Marcellus', '"Inter Variable"', ...defaultTheme.fontFamily.serif],
+                sans: ['"IBM Plex Sans Arabic"', ...defaultTheme.fontFamily.sans],
+                arabic: ['"IBM Plex Sans Arabic"', ...defaultTheme.fontFamily.sans],
+                'display-ar': ['"Noto Kufi Arabic Variable"', '"IBM Plex Sans Arabic"', ...defaultTheme.fontFamily.sans],
+                'display-en': ['Marcellus', '"IBM Plex Sans Arabic"', ...defaultTheme.fontFamily.serif],
+            },
+            // Three weights only: regular, medium, semibold. Hierarchy comes
+            // from size and colour, so "bold" maps to semibold.
+            fontWeight: {
+                bold: '600',
+                extrabold: '600',
+                black: '600',
             },
         },
     },

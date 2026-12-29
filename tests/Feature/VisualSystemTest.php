@@ -73,7 +73,7 @@ class VisualSystemTest extends TestCase
         $this->assertStringNotContainsString('gstatic', $csp);
 
         $css = file_get_contents(resource_path('css/app.css'));
-        foreach (['@fontsource-variable/cairo', '@fontsource-variable/inter', '@fontsource/reem-kufi', '@fontsource/marcellus'] as $font) {
+        foreach (['@fontsource/ibm-plex-sans-arabic', '@fontsource-variable/noto-kufi-arabic', '@fontsource/marcellus'] as $font) {
             $this->assertStringContainsString($font, $css);
         }
     }

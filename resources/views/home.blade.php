@@ -83,9 +83,8 @@
             <div class="w-full">
                 @forelse ($sliders->values() as $index => $slider)
                     <div x-show="active === {{ $index }}" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" @if ($index > 0) x-cloak @endif role="group" aria-roledescription="slide" aria-label="{{ $index + 1 }} / {{ $sliders->count() }}" class="hero-rise max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-32 sm:pb-20 text-start">
-                        <p class="text-sm font-bold text-gold-400 ltr:text-xs ltr:tracking-[0.14em]">{{ __('site.meta.site_name') }}</p>
                         {{-- One h1 per page: later slides use an h2 with the same styling. --}}
-                        <{{ $index === 0 ? 'h1' : 'h2' }} class="mt-3 max-w-3xl text-hero font-bold ltr:tracking-tight break-words">{{ $slider->title }}</{{ $index === 0 ? 'h1' : 'h2' }}>
+                        <{{ $index === 0 ? 'h1' : 'h2' }} class="max-w-3xl text-hero font-bold break-words">{{ $slider->title }}</{{ $index === 0 ? 'h1' : 'h2' }}>
                         @if ($slider->subtitle)
                             <p class="mt-5 text-base sm:text-lg text-stone-300 max-w-2xl">{{ $slider->subtitle }}</p>
                         @endif
@@ -104,8 +103,7 @@
                     </div>
                 @empty
                     <div class="hero-rise max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-32 sm:pb-20 text-start">
-                        <p class="text-sm font-bold text-gold-400 ltr:text-xs ltr:tracking-[0.14em]">{{ __('site.meta.site_name') }}</p>
-                        <h1 class="mt-3 max-w-3xl text-hero font-bold ltr:tracking-tight break-words">{{ \App\Support\HomeSections::heroTitle() }}</h1>
+                        <h1 class="max-w-3xl text-hero font-bold break-words">{{ \App\Support\HomeSections::heroTitle() }}</h1>
                         <p class="mt-5 text-base sm:text-lg text-stone-300 max-w-2xl">{{ \App\Support\HomeSections::heroSubtitle() }}</p>
                         <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
                             <x-button :href="$heroButtons['url']" variant="gold">{{ $heroButtons['label'] }}</x-button>
@@ -121,7 +119,7 @@
         </div>
 
         @if ($sliders->count() <= 1)
-            <div class="hero-cue relative flex flex-col items-center gap-2 pb-6 text-xs uppercase ltr:tracking-[0.3em] text-stone-300" aria-hidden="true">
+            <div class="hero-cue relative flex flex-col items-center gap-2 pb-6 text-stone-300" aria-hidden="true">
                 <div class="h-10 w-px overflow-hidden bg-white/15"><span class="block h-full w-full bg-gold-400"></span></div>
             </div>
         @endif
