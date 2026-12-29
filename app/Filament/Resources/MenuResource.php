@@ -104,7 +104,7 @@ class MenuResource extends Resource
                     ->visible(fn (Get $get) => $get('link_type') === MenuLinkType::Route->value),
                 Forms\Components\TextInput::make('url')
                     ->label(__('Address'))
-                    ->placeholder('/stones?stone_category=marble')
+                    ->placeholder('/stones?stone_category=saudi-limestone')
                     ->helperText(__('A path on this site (/…), a full address (https://…), #section, mailto: or tel:.'))
                     ->regex(self::URL_PATTERN)->extraInputAttributes(['dir' => 'ltr'])
                     ->maxLength(500)

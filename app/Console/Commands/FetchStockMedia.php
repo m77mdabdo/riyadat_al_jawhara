@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 class FetchStockMedia extends Command
 {
     protected $signature = 'fetch:stock-media
-        {query : Search term, e.g. "marble texture"}
+        {query : Search term, e.g. "limestone facade"}
         {--source=pexels : pexels, pixabay, or unsplash}
         {--count=1 : how many results to download}
         {--video : fetch a video instead of a photo (pexels only)}';

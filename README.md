@@ -4,7 +4,7 @@
 
 # Riyadat Al-Jawhara · ريادة الجوهرة الإبداعية
 
-**A bilingual (Arabic / English) website, product catalogue and CRM for a natural-stone, marble and granite company in Saudi Arabia — with a full no-code CMS behind it.**
+**A bilingual (Arabic / English) website, product catalogue and CRM for a Saudi natural-stone company — with a full no-code CMS behind it.**
 
 [![CI](https://github.com/m77mdabdo/riyadat_al_jawhara/actions/workflows/ci.yml/badge.svg)](https://github.com/m77mdabdo/riyadat_al_jawhara/actions/workflows/ci.yml)
 ![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-777BB4?logo=php&logoColor=white)
@@ -32,7 +32,7 @@
 
 ## Overview
 
-**Riyadat Al-Jawhara Al-Ibdaeya** supplies and installs marble, granite, quartz and natural stone for residential and commercial projects across Saudi Arabia. This platform is the company's **public website and its back office in one product**:
+**Riyadat Al-Jawhara Al-Ibdaeya** supplies and installs Saudi natural stone (Riyadh limestone, Qassim stone, Madinah basalt and more) for residential and commercial projects across Saudi Arabia. This platform is the company's **public website and its back office in one product**:
 
 | | |
 |---|---|
@@ -433,7 +433,7 @@ Designed and developed by **Mohamed Abdo** — Full-Stack Developer · [GitHub](
 
 ## نبذة بالعربية
 
-**ريادة الجوهرة الإبداعية** شركة متخصصة في توريد وتركيب الرخام والجرانيت والكوارتز والحجر الطبيعي للمشاريع السكنية والتجارية في المملكة العربية السعودية. هذا المشروع هو **موقع الشركة ولوحة إدارتها ونظام متابعة عملائها في منتج واحد**، بالعربية والإنجليزية.
+**ريادة الجوهرة الإبداعية** شركة متخصصة في توريد وتركيب الحجر الطبيعي السعودي للمشاريع السكنية والتجارية في المملكة العربية السعودية. هذا المشروع هو **موقع الشركة ولوحة إدارتها ونظام متابعة عملائها في منتج واحد**، بالعربية والإنجليزية.
 
 ### ماذا يقدّم المشروع؟
 

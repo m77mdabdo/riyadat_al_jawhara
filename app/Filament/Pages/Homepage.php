@@ -148,7 +148,7 @@ class Homepage extends Page implements HasForms
                             ->options(['light' => __('Light'), 'medium' => __('Medium (default)'), 'strong' => __('Strong')])
                             ->placeholder(__('Medium (default)'))
                             ->helperText(__('Stronger keeps white text readable on bright photos.')),
-                        OptionToggle::make('home_sections.hero.video')->label(__('Play the marble video when there is no photo')),
+                        OptionToggle::make('home_sections.hero.video')->label(__('Play the background video when there is no photo')),
                         OptionToggle::make('home_sections.hero.whatsapp')->label(__('Show the WhatsApp button')),
                     ]),
                 ]),

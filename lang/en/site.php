@@ -5,7 +5,7 @@ return [
     'meta' => [
         'site_name' => 'Riyadat Al-Jawhara Al-Ibdaeya',
         'tagline' => 'Quality | Precision | Creativity',
-        'default_description' => 'Supply, installation, and design of natural stone and marble across Saudi Arabia.',
+        'default_description' => 'Supply, installation and design of Saudi natural stone for facades and projects across Saudi Arabia.',
     ],
 
     'errors' => [
@@ -104,7 +104,7 @@ return [
         'why_choose_us_subtitle' => 'One team for your stone, from the first idea to the final finish',
         'why_items' => [
             ['icon' => 'heroicon-o-arrows-right-left', 'title' => 'Supply to installation', 'description' => 'Sourcing, fabrication, installation and design handled by one accountable team.'],
-            ['icon' => 'heroicon-o-squares-2x2', 'title' => 'A curated stone collection', 'description' => 'Marble, granite, quartz and natural stone, with finishes and sizes for each application.'],
+            ['icon' => 'heroicon-o-squares-2x2', 'title' => 'A curated stone collection', 'description' => 'Riyadh stone, Qassim stone, Madinah basalt and more, with finishes and sizes for every facade.'],
             ['icon' => 'heroicon-o-scale', 'title' => 'Quality and precision', 'description' => 'Careful measurement, cutting and finishing, for a result that fits your space.'],
             ['icon' => 'heroicon-o-clipboard-document-check', 'title' => 'A clear process', 'description' => 'From consultation and site measurement to handover, you know every next step.'],
         ],
@@ -124,7 +124,7 @@ return [
         'journey_title' => 'From the quarry to your space',
         'journey_subtitle' => 'Every slab we supply travels the same careful path',
         'journey_items' => [
-            'quarry' => ['title' => 'Chosen with care', 'description' => 'Marble, granite, quartz and natural stone, chosen for colour, veining and quality.'],
+            'quarry' => ['title' => 'Chosen with care', 'description' => 'Natural stone chosen at the quarry for colour, consistency and quality.'],
             'craft' => ['title' => 'Cut and finished with precision', 'description' => 'Slabs are cut to your measurements and given the finish your space calls for: polished, honed or textured.'],
             'space' => ['title' => 'Installed and handed over', 'description' => 'Our installation team fits every piece on site and hands over a finished space.'],
         ],
@@ -143,7 +143,7 @@ return [
         'steps' => [
             ['title' => 'Consultation', 'description' => 'We discuss your vision, space, and budget to shape the right plan.'],
             ['title' => 'Site Measurement', 'description' => 'Our team visits the site for precise measurements and technical assessment.'],
-            ['title' => 'Stone Selection', 'description' => 'Choose the perfect natural stone or marble from our curated collection.'],
+            ['title' => 'Stone Selection', 'description' => 'Choose the right natural stone for your facade from our curated collection.'],
             ['title' => 'Fabrication & Installation', 'description' => 'Skilled craftsmen cut, finish, and install with precision and care.'],
             ['title' => 'Handover & Warranty', 'description' => 'We hand over the finished work, backed by our quality warranty.'],
         ],
@@ -156,8 +156,8 @@ return [
         'our_vision' => 'Our Vision',
         'our_mission' => 'Our Mission',
         'our_team' => 'Our Team',
-        'hero_alt' => 'Designers reviewing a floor plan on a white marble table',
-        'banner_alt' => 'Granite and marble slabs stored upright in a stone workshop',
+        'hero_alt' => 'A project entrance with natural stone walls lit at night',
+        'banner_alt' => 'A villa facade in natural stone built by our team',
     ],
 
     'gallery' => [
@@ -175,7 +175,7 @@ return [
         'title' => 'Search',
         'subtitle' => 'Services, stones, projects, articles and FAQs',
         'label' => 'Search the site',
-        'placeholder' => 'e.g. marble flooring',
+        'placeholder' => 'e.g. Riyadh stone',
         'button' => 'Search',
         'results' => '{0} No results for “:term”|{1} 1 result for “:term”|[2,*] :count results for “:term”',
         'too_short' => 'Type at least 2 characters.',
@@ -199,11 +199,11 @@ return [
     'services' => [
         'title' => 'Our Services',
         'related_projects' => 'Related Projects',
-        'meta_description' => 'Natural stone and marble services: supply, installation, facade design and interior stone decor across Saudi Arabia.',
+        'meta_description' => 'Natural stone services: supply, installation, stone facade design and stone decor across Saudi Arabia.',
     ],
 
     'stones' => [
-        'title' => 'Stones & Marble',
+        'title' => 'Natural Stone',
         'origin' => 'Origin',
         'category' => 'Category',
         'specifications' => 'Specifications',
@@ -216,7 +216,7 @@ return [
         'any' => 'Any',
         'clear_filters' => 'Clear filters',
         'results_count' => ':count stones',
-        'meta_description' => 'Browse our marble, granite, quartz and natural stone collection by finish, colour and application.',
+        'meta_description' => 'Browse our Saudi natural stone collection by type, colour, finish and application.',
     ],
 
     'catalogue' => [
@@ -226,7 +226,7 @@ return [
         'generated' => 'Updated :date',
         'disclaimer' => 'Natural stone varies in colour and veining; please confirm with a sample before ordering.',
         'page' => 'Page {PAGENO} of {nbpg}',
-        'kicker' => 'Marble · Granite · Quartz · Natural stone',
+        'kicker' => 'Limestone · Basalt · Natural stone',
         'spec_title' => 'Specification sheet',
         'contents' => 'Contents',
         'stones_count' => '{1} :count stone|[2,*] :count stones',
@@ -267,7 +267,7 @@ return [
             'government' => 'Government',
             'industrial' => 'Industrial',
         ],
-        'meta_description' => 'Residential and commercial stone and marble projects completed by our team across Saudi Arabia.',
+        'meta_description' => 'Residential and commercial natural stone projects completed by our team across Saudi Arabia.',
     ],
 
     'blog' => [

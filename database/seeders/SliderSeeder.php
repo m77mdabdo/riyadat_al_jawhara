@@ -19,13 +19,13 @@ class SliderSeeder extends Seeder
             [
                 'title_ar' => 'الجودة تبدأ من الحجر',
                 'title_en' => 'Quality Starts With Stone',
-                'subtitle_ar' => 'توريد وتركيب وتصميم الأحجار الطبيعية والرخام الفاخر',
-                'subtitle_en' => 'Supply, installation, and design of natural stone and luxury marble',
+                'subtitle_ar' => 'توريد وتركيب وتصميم الحجر الطبيعي السعودي',
+                'subtitle_en' => 'Supply, installation and design of Saudi natural stone',
                 'button_text_ar' => 'احصل على عرض سعر مجاني',
                 'button_text_en' => 'Get Your Free Quote',
                 'button_link' => '/contact',
                 'order' => 1,
-                'search' => 'marble architecture luxury',
+                'search' => 'natural stone facade architecture',
             ],
             [
                 'title_ar' => 'واجهات معمارية تدوم للأجيال',

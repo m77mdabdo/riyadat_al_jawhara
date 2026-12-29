@@ -2,11 +2,11 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "jra/riyadat-al-jawhara",
     "type": "project",
-    "description": "Riyadat Al-Jawhara (JRA) — bilingual (AR/EN) company website and admin panel for a natural stone, marble and granite supply & installation business.",
+    "description": "Riyadat Al-Jawhara (JRA) — bilingual (AR/EN) company website and admin panel for a Saudi natural stone supply & installation business.",
     "keywords": [
         "laravel",
         "filament",
-        "marble",
+        "saudi-stone",
         "natural-stone",
         "bilingual"
     ],

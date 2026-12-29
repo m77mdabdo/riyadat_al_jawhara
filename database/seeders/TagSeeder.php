@@ -10,8 +10,8 @@ class TagSeeder extends Seeder
     public function run(): void
     {
         $tags = [
-            ['name_ar' => 'رخام', 'name_en' => 'Marble'],
-            ['name_ar' => 'جرانيت', 'name_en' => 'Granite'],
+            ['name_ar' => 'حجر الرياض', 'name_en' => 'Riyadh Stone'],
+            ['name_ar' => 'بازلت', 'name_en' => 'Basalt'],
             ['name_ar' => 'نصائح الصيانة', 'name_en' => 'Maintenance Tips'],
             ['name_ar' => 'أبرز المشاريع', 'name_en' => 'Project Spotlight'],
             ['name_ar' => 'اتجاهات التصميم', 'name_en' => 'Trends'],

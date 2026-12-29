@@ -26,8 +26,8 @@ class TestimonialSeeder extends Seeder
             [
                 'client_name' => 'Faisal Al-Otaibi',
                 'rating' => 5,
-                'comment_ar' => 'فريق JRA نفذ أرضية الرخام بدقة عالية والتزام تام بالمواعيد. جودة استثنائية.',
-                'comment_en' => 'The JRA team executed the marble flooring with great precision and full commitment to deadlines. Exceptional quality.',
+                'comment_ar' => 'فريق JRA نفذ واجهة الحجر بدقة عالية والتزام تام بالمواعيد. جودة استثنائية.',
+                'comment_en' => 'The JRA team executed the stone facade with great precision and full commitment to deadlines. Exceptional quality.',
                 'project_id' => $villa?->id,
                 'order' => 1,
                 'search' => 'professional business man headshot portrait',
@@ -44,8 +44,8 @@ class TestimonialSeeder extends Seeder
             [
                 'client_name' => 'Mohammed Al-Harbi',
                 'rating' => 4,
-                'comment_ar' => 'تعامل احترافي وأسعار منافسة، وننصح بالتعامل معهم لأي مشروع حجر أو رخام.',
-                'comment_en' => 'Professional dealings and competitive prices — we recommend them for any stone or marble project.',
+                'comment_ar' => 'تعامل احترافي وأسعار منافسة، وننصح بالتعامل معهم لأي مشروع حجر طبيعي.',
+                'comment_en' => 'Professional dealings and competitive prices — we recommend them for any natural stone project.',
                 'project_id' => null,
                 'order' => 3,
                 'search' => 'professional man portrait smiling',
@@ -53,8 +53,8 @@ class TestimonialSeeder extends Seeder
             [
                 'client_name' => 'Grand Makkah Hotel Management',
                 'rating' => 5,
-                'comment_ar' => 'ديكور الرخام في صالة الاستقبال أضاف لمسة فخامة حقيقية لفندقنا.',
-                'comment_en' => 'The marble decor in our reception lobby added a truly luxurious touch to our hotel.',
+                'comment_ar' => 'الجدار الحجري في صالة الاستقبال أضاف لمسة فخامة حقيقية لفندقنا.',
+                'comment_en' => 'The stone feature wall in our reception lobby added a truly luxurious touch to our hotel.',
                 'project_id' => $hotel?->id,
                 'order' => 4,
                 'search' => null, // company name, not a person -- no headshot, keep the branded placeholder

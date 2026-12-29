@@ -11,8 +11,8 @@ class FaqSeeder extends Seeder
     {
         $faqs = [
             [
-                'question_ar' => 'ما هي المدة اللازمة لتركيب الرخام في مشروع سكني؟',
-                'question_en' => 'How long does marble installation take for a residential project?',
+                'question_ar' => 'ما هي المدة اللازمة لتكسية واجهة بالحجر الطبيعي في مشروع سكني؟',
+                'question_en' => 'How long does it take to clad a residential facade in natural stone?',
                 'answer_ar' => 'تختلف المدة حسب مساحة المشروع، وعادة تتراوح بين أسبوع إلى ثلاثة أسابيع للمشاريع السكنية المتوسطة.',
                 'answer_en' => 'The duration varies depending on the project size, typically ranging from one to three weeks for medium-sized residential projects.',
                 'order' => 1,
@@ -27,8 +27,8 @@ class FaqSeeder extends Seeder
             [
                 'question_ar' => 'هل يمكنكم توريد أحجار مستوردة حسب الطلب؟',
                 'question_en' => 'Can you supply imported stone on request?',
-                'answer_ar' => 'نعم، نتعامل مع موردين موثوقين لاستيراد الرخام والحجر من إيطاليا والهند وغيرها حسب احتياج العميل.',
-                'answer_en' => 'Yes, we work with trusted suppliers to import marble and stone from Italy, India, and elsewhere based on client needs.',
+                'answer_ar' => 'نعتمد على الحجر الطبيعي السعودي من مناطق مثل الرياض والقصيم والمدينة المنورة، ونوفر النوع المناسب حسب احتياج المشروع.',
+                'answer_en' => 'We work with Saudi natural stone from regions such as Riyadh, Qassim and Madinah, and source the right type for each project.',
                 'order' => 3,
             ],
             [

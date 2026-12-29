@@ -46,7 +46,7 @@ class GalleryController extends Controller
         return view('gallery.index', [
             'media' => $media,
             'type' => $type,
-            'categories' => StoneCategory::ordered()->get(),
+            'categories' => StoneCategory::withActiveStones()->ordered()->get(),
             'activeCategory' => $category,
         ]);
     }

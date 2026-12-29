@@ -68,6 +68,18 @@ class StoneCategory extends Model implements HasMedia, HasPublicUrl
         return $query->orderBy('order');
     }
 
+    /**
+     * Only categories that have at least one active stone, so a category
+     * whose stones were all switched off disappears from the public site.
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    public function scopeWithActiveStones(Builder $query): Builder
+    {
+        return $query->whereHas('stoneTypes', fn (Builder $q) => $q->where('is_active', true));
+    }
+
     public function getSlugOptions(): SlugOptions
     {
         return SlugOptions::create()
