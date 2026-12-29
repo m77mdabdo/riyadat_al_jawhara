@@ -20,8 +20,8 @@
                 <div class="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/55 to-night/10" aria-hidden="true"></div>
                 <div @class(['cinema-copy relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 flex', 'justify-end' => $index % 2 === 1])>
                     <div class="max-w-xl">
-                        <span class="cinema-index block font-display-en text-gold-400 text-6xl sm:text-8xl leading-none tabular-nums" aria-hidden="true">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                        <h3 class="mt-4 text-3xl sm:text-5xl font-bold break-words">{{ $chapter['title'] }}</h3>
+                        <span class="cinema-index block font-display text-gold-400 text-5xl sm:text-7xl leading-none tabular-nums" aria-hidden="true">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                        <h3 class="mt-4 font-display text-3xl sm:text-4xl font-bold break-words">{{ $chapter['title'] }}</h3>
                         <span class="cinema-rule mt-5 block h-px w-24 bg-gold-400" aria-hidden="true"></span>
                         @if ($chapter['description'] !== '')
                             <p class="mt-5 text-base sm:text-lg text-stone-200 leading-prose">{{ $chapter['description'] }}</p>

@@ -111,6 +111,22 @@ class DesignSystemV2Test extends TestCase
         $this->assertStringContainsString('hero-cinema relative bg-night', $html);
         $this->assertGreaterThanOrEqual(2, substr_count($html, 'class="fill-sadu"'), 'Sadu band under the hero and on the footer');
         $this->assertStringContainsString('bg-gold-400 text-night', $html);
-        $this->assertStringContainsString(__('site.home.eyebrow_services', [], 'ar'), $html);
+        // No label above every heading and no ornament under it (template chrome).
+        $this->assertStringNotContainsString(__('site.home.eyebrow_services', [], 'ar'), $html);
+    }
+
+    public function test_typography_uses_three_faces_and_three_weights(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+        foreach (['cairo', 'reem-kufi', '@fontsource-variable/inter'] as $old) {
+            $this->assertStringNotContainsString($old, $css);
+        }
+        $layout = file_get_contents(resource_path('views/components/layout.blade.php'));
+        $this->assertStringContainsString('ibm-plex-sans-arabic-latin-400-normal', $layout, 'English preloads the Plex body face');
+        $config = file_get_contents(base_path('tailwind.config.js'));
+        $this->assertStringContainsString("bold: '600'", $config);
+
+        $html = $this->get(route('home', ['locale' => 'en']))->assertOk()->getContent();
+        $this->assertStringNotContainsString('uppercase', $html);
     }
 }

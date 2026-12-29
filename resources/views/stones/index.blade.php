@@ -67,7 +67,6 @@
                 @endif
                 <div @class(['md:col-span-3' => $activeCategoryModel->getFirstMedia('cover'), 'md:col-span-5' => ! $activeCategoryModel->getFirstMedia('cover')])>
                     <h2 class="text-section-title font-bold text-charcoal break-words">{{ $activeCategoryModel->name }}</h2>
-                    <x-motif.najdi-band variant="underline" class="mt-3" />
                     @if ($activeCategoryModel->description)
                         <p class="mt-4 text-stone-700 leading-prose break-words">{{ $activeCategoryModel->description }}</p>
                     @endif

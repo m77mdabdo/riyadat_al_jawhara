@@ -27,7 +27,6 @@
     <x-motif.geo-pattern />
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 sm:pt-16 text-center">
         <h1 class="text-page-title font-bold text-charcoal break-words">{{ $title }}</h1>
-        <x-motif.najdi-band variant="underline" class="mx-auto mt-4" />
         @if ($subtitle)
             <p class="mt-4 max-w-2xl mx-auto text-stone-700">{{ $subtitle }}</p>
         @endif
