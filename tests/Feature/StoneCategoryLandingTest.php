@@ -37,6 +37,7 @@ class StoneCategoryLandingTest extends TestCase
     public function test_description_falls_back_to_the_other_language(): void
     {
         $cat = StoneCategory::factory()->create(['slug' => 'granite', 'description_en' => 'Hard igneous stone.', 'description_ar' => null]);
+        StoneType::factory()->create(['stone_category_id' => $cat->id]);
 
         $this->useLocale('ar');
         $this->get(route('stones.index', ['stone_category' => 'granite']))->assertSee('Hard igneous stone.');
@@ -46,12 +47,30 @@ class StoneCategoryLandingTest extends TestCase
     {
         $withImage = StoneCategory::factory()->create(['slug' => 'marble']);
         $withImage->addMedia(UploadedFile::fake()->image('tile.jpg', 1200, 900))->toMediaCollection('cover');
-        StoneCategory::factory()->create(['slug' => 'granite']);
+        $basalt = StoneCategory::factory()->create(['slug' => 'basalt']);
+        StoneType::factory()->create(['stone_category_id' => $withImage->id]);
+        StoneType::factory()->create(['stone_category_id' => $basalt->id]);
 
         $html = $this->get(route('home'))->getContent();
 
         $this->assertStringContainsString($withImage->fresh()->getFirstMedia('cover')->getUrl('card'), $html);
         $this->assertStringContainsString(SiteImages::url('texture-granite'), $html);
+    }
+
+    public function test_a_category_whose_stones_are_all_switched_off_is_hidden(): void
+    {
+        $live = StoneCategory::factory()->create(['slug' => 'saudi-limestone', 'name_en' => 'Saudi Limestone']);
+        StoneType::factory()->create(['stone_category_id' => $live->id]);
+        $retired = StoneCategory::factory()->create(['slug' => 'marble', 'name_en' => 'Marble']);
+        StoneType::factory()->create(['stone_category_id' => $retired->id, 'is_active' => false]);
+        StoneCategory::factory()->create(['slug' => 'empty', 'name_en' => 'Empty Category']);
+
+        foreach ([route('home'), route('stones.index'), route('gallery')] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('Saudi Limestone')
+                ->assertDontSee('stone_category=marble', false)
+                ->assertDontSee('Empty Category');
+        }
     }
 
     public function test_admin_can_set_description_and_image(): void

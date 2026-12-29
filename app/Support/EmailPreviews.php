@@ -126,15 +126,15 @@ class EmailPreviews
             'phone' => '0551234567',
             'email' => 'customer@example.com',
             'city' => 'Riyadh',
-            'message' => "We need about 80 m² of Carrara marble for a villa lobby.\nCan you share prices and delivery time?",
+            'message' => "We need about 80 m² of Riyadh white stone for a villa facade.\nCan you share prices and delivery time?",
             'locale' => 'ar',
-            'source_url' => url('/ar/stones/carrara-marble'),
+            'source_url' => url('/ar/stones/riyadh-white-stone'),
         ]);
         $lead->id = $id;
         $lead->created_at = now();
         $lead->follow_up_at = today();
-        $lead->setRelation('stoneType', new StoneType(['name_ar' => 'رخام كرارا', 'name_en' => 'Carrara marble', 'slug' => 'carrara-marble']));
-        $lead->setRelation('service', new Service(['name_ar' => 'تركيب الرخام', 'name_en' => 'Marble installation', 'slug' => 'marble-installation']));
+        $lead->setRelation('stoneType', new StoneType(['name_ar' => 'حجر الرياض الأبيض', 'name_en' => 'Riyadh White Stone', 'slug' => 'riyadh-white-stone']));
+        $lead->setRelation('service', new Service(['name_ar' => 'تركيب الحجر الطبيعي', 'name_en' => 'Natural stone installation', 'slug' => 'natural-stone-installation']));
         $lead->setRelation('project', null);
 
         return $lead;
@@ -143,7 +143,7 @@ class EmailPreviews
     private function sampleComment(): Comment
     {
         $comment = new Comment(['name' => 'Sara', 'body' => 'Great guide!']);
-        $comment->setRelation('post', new Post(['title_ar' => 'كيف تختار الرخام المناسب', 'title_en' => 'How to choose the right marble', 'slug' => 'how-to-choose-marble']));
+        $comment->setRelation('post', new Post(['title_ar' => 'كيف تختار حجر الواجهة المناسب', 'title_en' => 'How to choose the right facade stone', 'slug' => 'how-to-choose-facade-stone']));
 
         return $comment;
     }

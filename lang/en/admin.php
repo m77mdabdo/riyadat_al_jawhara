@@ -61,10 +61,10 @@ return [
     'site_image_slots' => [
         'hero' => ['label' => 'Home hero background', 'used' => 'Home page, behind the slides when a slide has no photo of its own'],
         'about' => ['label' => 'About banner', 'used' => 'About page, under the introduction'],
-        'texture-marble' => ['label' => 'Marble texture', 'used' => 'Page headers (services, blog, about, legal) and the Marble category tile'],
-        'texture-granite' => ['label' => 'Granite texture', 'used' => 'Gallery header, testimonials background and the Granite category tile'],
+        'texture-marble' => ['label' => 'Stone photo: white facade', 'used' => 'Page headers (services, blog, about, legal) and the Limestone category tile'],
+        'texture-granite' => ['label' => 'Stone photo: two-tone facade', 'used' => 'Gallery header, testimonials background and the Basalt category tile'],
         'texture-sandstone' => ['label' => 'Sandstone texture', 'used' => 'Contact and projects headers, the closing call-to-action and the Natural Stone tile'],
-        'texture-quartz' => ['label' => 'Quartz texture', 'used' => 'Stones, FAQ and search headers and the Quartz category tile'],
+        'texture-quartz' => ['label' => 'Stone photo: carved ornament', 'used' => 'Stones, FAQ and search headers'],
         'heritage-jeddah' => ['label' => 'Heritage: Jeddah Al-Balad', 'used' => 'Home page, heritage strip (inspiration photo)'],
         'heritage-diriyah' => ['label' => 'Heritage: Diriyah', 'used' => 'Home page, heritage strip (inspiration photo)'],
         'heritage-alula' => ['label' => 'Heritage: AlUla', 'used' => 'Home page, heritage strip (inspiration photo)'],

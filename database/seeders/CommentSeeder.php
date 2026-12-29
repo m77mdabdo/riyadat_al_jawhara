@@ -40,7 +40,7 @@ class CommentSeeder extends Seeder
             [
                 'post' => $posts->get(2) ?? $posts->get(0),
                 'comments' => [
-                    ['name' => 'Abdullah Al-Qahtani', 'email' => 'a.qahtani@example.com', 'body' => 'My marble floor has exactly signs #2 and #4 from this list. Booking a consultation now.', 'status' => CommentStatus::Approved->value],
+                    ['name' => 'Abdullah Al-Qahtani', 'email' => 'a.qahtani@example.com', 'body' => 'Our facade has exactly signs #2 and #4 from this list. Booking a consultation now.', 'status' => CommentStatus::Approved->value],
                     ['name' => 'Noura Al-Dosari', 'email' => 'noura.d@example.com', 'body' => 'Great breakdown, very practical tips.', 'status' => CommentStatus::Approved->value],
                     ['name' => 'Khalid Ibrahim', 'email' => 'khalid.i@example.com', 'body' => 'Still deciding, will comment again once I speak with the team.', 'status' => CommentStatus::Pending->value],
                 ],
@@ -48,9 +48,9 @@ class CommentSeeder extends Seeder
             [
                 'post' => $posts->get(3) ?? $posts->get(0),
                 'comments' => [
-                    ['name' => 'Reem Al-Shehri', 'email' => 'reem.s@example.com', 'body' => 'We went with quartz for exactly the reasons in this article — no regrets.', 'status' => CommentStatus::Approved->value],
-                    ['name' => 'Yousef Al-Amri', 'email' => 'yousef.a@example.com', 'body' => 'Granite still wins for heat resistance in my opinion, but great comparison either way.', 'status' => CommentStatus::Approved->value],
-                    ['name' => 'Fatima Al-Anazi', 'email' => 'fatima.a@example.com', 'body' => 'Would you recommend quartz for a bathroom vanity too?', 'status' => CommentStatus::Approved->value],
+                    ['name' => 'Reem Al-Shehri', 'email' => 'reem.s@example.com', 'body' => 'We went with Riyadh white stone for exactly the reasons in this article — no regrets.', 'status' => CommentStatus::Approved->value],
+                    ['name' => 'Yousef Al-Amri', 'email' => 'yousef.a@example.com', 'body' => 'Yellow stone still wins for a heritage look in my opinion, but great comparison either way.', 'status' => CommentStatus::Approved->value],
+                    ['name' => 'Fatima Al-Anazi', 'email' => 'fatima.a@example.com', 'body' => 'Would you recommend white stone for a boundary wall too?', 'status' => CommentStatus::Approved->value],
                 ],
             ],
             [
@@ -59,7 +59,7 @@ class CommentSeeder extends Seeder
                     ['name' => 'Hind Al-Zahrani', 'email' => 'hind.z@example.com', 'body' => 'Beautiful work! Would love to see more before/after shots from this project.', 'status' => CommentStatus::Approved->value],
                     ['name' => 'Omar Al-Faraj', 'email' => 'omar.f@example.com', 'body' => 'What stone type was used in the entryway?', 'status' => CommentStatus::Approved->value,
                         'replies' => [
-                            ['name' => 'JRA Team', 'email' => 'info@jra-stone.sa', 'body' => 'The entryway features Carrara marble flooring with a honed finish.', 'status' => CommentStatus::Approved->value],
+                            ['name' => 'JRA Team', 'email' => 'info@jra-stone.sa', 'body' => 'The entrance is clad in Riyadh white stone.', 'status' => CommentStatus::Approved->value],
                         ],
                     ],
                 ],

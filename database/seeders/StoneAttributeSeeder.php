@@ -35,6 +35,7 @@ class StoneAttributeSeeder extends Seeder
             ['Black', 'أسود', '#1F1F1F'],
             ['Brown', 'بني', '#7A5A3C'],
             ['Green', 'أخضر', '#4E6B4A'],
+            ['Yellow', 'أصفر', '#D8B567'],
         ],
         StoneAttributeType::Size->value => [
             ['2 cm slab', 'لوح 2 سم'],
@@ -57,31 +58,30 @@ class StoneAttributeSeeder extends Seeder
      * Illustrative demo links: stone name_en => [type => [option name_en...]].
      */
     private const DEMO_LINKS = [
-        'Carrara Marble' => [
-            'origin' => StoneOriginType::Imported->value,
-            StoneAttributeType::Finish->value => ['Polished', 'Honed'],
-            StoneAttributeType::Colour->value => ['White', 'Grey'],
-            StoneAttributeType::Size->value => ['2 cm slab', '3 cm slab', '60 × 60 cm tile'],
-            StoneAttributeType::Application->value => ['Interior', 'Flooring', 'Countertops'],
-        ],
-        'Tuscany Marble' => [
-            'origin' => StoneOriginType::Imported->value,
-            StoneAttributeType::Finish->value => ['Polished', 'Honed'],
-            StoneAttributeType::Colour->value => ['Beige'],
-            StoneAttributeType::Size->value => ['2 cm slab', '60 × 120 cm tile'],
-            StoneAttributeType::Application->value => ['Interior', 'Flooring', 'Wall cladding'],
-        ],
-        'Black Granite' => [
-            StoneAttributeType::Finish->value => ['Polished', 'Flamed', 'Leathered'],
-            StoneAttributeType::Colour->value => ['Black'],
-            StoneAttributeType::Size->value => ['2 cm slab', '3 cm slab', 'Cut to size'],
-            StoneAttributeType::Application->value => ['Interior', 'Exterior', 'Countertops', 'Stairs'],
-        ],
-        'Engineered White Quartz' => [
-            StoneAttributeType::Finish->value => ['Polished'],
+        'Riyadh White Stone' => [
+            'origin' => StoneOriginType::Local->value,
             StoneAttributeType::Colour->value => ['White'],
-            StoneAttributeType::Size->value => ['2 cm slab', '3 cm slab'],
-            StoneAttributeType::Application->value => ['Interior', 'Countertops'],
+            StoneAttributeType::Application->value => ['Exterior', 'Wall cladding'],
+        ],
+        'Riyadh Yellow Stone' => [
+            'origin' => StoneOriginType::Local->value,
+            StoneAttributeType::Colour->value => ['Yellow'],
+            StoneAttributeType::Application->value => ['Exterior', 'Wall cladding'],
+        ],
+        'Riyadh Beige Stone' => [
+            'origin' => StoneOriginType::Local->value,
+            StoneAttributeType::Colour->value => ['Beige'],
+            StoneAttributeType::Application->value => ['Exterior', 'Wall cladding'],
+        ],
+        'Qassim White Stone' => [
+            'origin' => StoneOriginType::Local->value,
+            StoneAttributeType::Colour->value => ['White'],
+            StoneAttributeType::Application->value => ['Exterior', 'Wall cladding'],
+        ],
+        'Madinah Basalt' => [
+            'origin' => StoneOriginType::Local->value,
+            StoneAttributeType::Colour->value => ['Black'],
+            StoneAttributeType::Application->value => ['Exterior', 'Flooring', 'Wall cladding'],
         ],
         'Hashemi Stone' => [
             StoneAttributeType::Finish->value => ['Brushed', 'Sandblasted'],

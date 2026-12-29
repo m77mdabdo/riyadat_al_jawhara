@@ -183,7 +183,7 @@ class HomeSections
         return self::OVERLAYS[self::get('hero.overlay', 'medium')] ?? self::OVERLAYS['medium'];
     }
 
-    /** The marble video may play behind the hero (when no slide/photo replaces it). */
+    /** The background video may play behind the hero (when no slide/photo replaces it). */
     public static function videoAllowed(): bool
     {
         return (bool) self::get('hero.video', true);

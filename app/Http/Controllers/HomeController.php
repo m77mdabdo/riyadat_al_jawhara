@@ -26,7 +26,7 @@ class HomeController extends Controller
             'stoneTypes' => StoneType::active()->ordered()->with('media')->take(HomeSections::count('stones'))->get(),
             'testimonials' => Testimonial::active()->ordered()->with('media')->get(),
             'faqs' => Faq::active()->ordered()->take(HomeSections::count('faq'))->get(),
-            'stoneCategories' => StoneCategory::ordered()->with('media')
+            'stoneCategories' => StoneCategory::withActiveStones()->ordered()->with('media')
                 ->withCount(['stoneTypes' => fn ($query) => $query->active()])
                 ->get(),
             'settings' => Setting::current(),

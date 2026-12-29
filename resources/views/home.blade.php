@@ -4,7 +4,7 @@
         // otherwise the default poster (and, on wider screens, the video) shows.
         $slideImages = $sliders->values()->map(fn ($slider) => $slider->heroImageUrl())->filter();
         $hasSlideImages = $slideImages->isNotEmpty();
-        // The old marble video only plays when there is no slide image and no
+        // The old background video only plays when there is no slide image and no
         // curated hero photo.
         $useVideo = ! $hasSlideImages && ! \App\Support\SiteImages::exists('hero') && \App\Support\HomeSections::videoAllowed();
         $heroButtons = \App\Support\HomeSections::heroButtons();

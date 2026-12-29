@@ -81,6 +81,8 @@ class EditToPublicTest extends TestCase
             ->when(in_array('is_active', (new $model)->getFillable(), true), fn ($q) => $q->where('is_active', true))
             ->when($model === Post::class, fn ($q) => $q->published())
             ->when($model === Project::class, fn ($q) => $q->where('is_featured', true))
+            // The catalogue filters list only options that an active stone uses.
+            ->when($model === StoneAttribute::class, fn ($q) => $q->whereHas('stoneTypes', fn ($s) => $s->where('is_active', true)))
             ->firstOrFail();
         $routeName = $route($record);
 

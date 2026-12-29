@@ -19,21 +19,21 @@ class ProjectSeeder extends Seeder
 {
     public function run(StockMediaFetcher $fetcher): void
     {
-        $installation = Service::where('name_en', 'Marble Installation')->first();
+        $installation = Service::where('name_en', 'Natural Stone Installation')->first();
         $facade = Service::where('name_en', 'Facade Design')->first();
         $interior = Service::where('name_en', 'Interior Stone Decor')->first();
 
-        $carrara = StoneType::where('name_en', 'Carrara Marble')->first();
+        $carrara = StoneType::where('name_en', 'Riyadh White Stone')->first();
         $hashemi = StoneType::where('name_en', 'Hashemi Stone')->first();
-        $blackGranite = StoneType::where('name_en', 'Black Granite')->first();
-        $quartz = StoneType::where('name_en', 'Engineered White Quartz')->first();
+        $basalt = StoneType::where('name_en', 'Madinah Basalt')->first();
+        $yellow = StoneType::where('name_en', 'Riyadh Yellow Stone')->first();
 
         $projects = [
             [
                 'title_ar' => 'فيلا خاصة - حي الملقا',
                 'title_en' => 'Private Villa - Al Malqa District',
-                'description_ar' => 'تركيب أرضيات وسلالم رخام كرارا لفيلا سكنية فاخرة.',
-                'description_en' => 'Installation of Carrara marble flooring and staircases for a luxury residential villa.',
+                'description_ar' => 'تكسية واجهات فيلا سكنية بحجر الرياض الأبيض.',
+                'description_en' => 'Riyadh white stone cladding for the facades of a private villa.',
                 'location_ar' => 'الرياض',
                 'location_en' => 'Riyadh',
                 'client_name' => 'Al Malqa Residence',
@@ -41,7 +41,7 @@ class ProjectSeeder extends Seeder
                 'stone_type_id' => $carrara?->id,
                 'completed_at' => '2025-11-10',
                 'is_featured' => true,
-                'search' => ['cover' => 'luxury villa marble floor', 'before' => 'empty room construction interior', 'after' => 'marble floor luxury interior', 'gallery' => 'marble staircase luxury'],
+                'search' => ['cover' => 'white stone villa facade', 'before' => 'villa construction concrete', 'after' => 'limestone villa exterior', 'gallery' => 'stone villa facade detail'],
             ],
             [
                 'title_ar' => 'واجهة برج تجاري - حي الملز',
@@ -58,32 +58,32 @@ class ProjectSeeder extends Seeder
                 'search' => ['cover' => 'modern stone office building facade', 'before' => 'building construction scaffolding', 'after' => 'stone facade building exterior', 'gallery' => 'stone building facade close up'],
             ],
             [
-                'title_ar' => 'مطبخ فيلا - حي الشاطئ',
-                'title_en' => 'Villa Kitchen - Al Shati District',
-                'description_ar' => 'تنفيذ كاونتر مطبخ بكوارتز أبيض هندسي مقاوم للخدوش والبقع.',
-                'description_en' => 'Execution of a kitchen countertop in scratch- and stain-resistant engineered white quartz.',
+                'title_ar' => 'سور ومدخل فيلا - حي الشاطئ',
+                'title_en' => 'Villa Wall and Entrance - Al Shati District',
+                'description_ar' => 'تكسية سور ومدخل فيلا بحجر الرياض الأصفر.',
+                'description_en' => 'Riyadh yellow stone cladding for a villa boundary wall and entrance.',
                 'location_ar' => 'جدة',
                 'location_en' => 'Jeddah',
                 'client_name' => 'Private Client',
                 'service_id' => $interior?->id,
-                'stone_type_id' => $quartz?->id,
+                'stone_type_id' => $yellow?->id,
                 'completed_at' => '2026-02-14',
                 'is_featured' => false,
-                'search' => ['cover' => 'modern kitchen quartz countertop', 'before' => 'kitchen renovation construction', 'after' => 'modern white kitchen countertop', 'gallery' => 'quartz kitchen island'],
+                'search' => ['cover' => 'yellow stone wall entrance', 'before' => 'house wall construction', 'after' => 'stone boundary wall', 'gallery' => 'limestone entrance gate'],
             ],
             [
-                'title_ar' => 'أرضية معرض سيارات - الدمام',
-                'title_en' => 'Car Showroom Flooring - Dammam',
-                'description_ar' => 'تركيب أرضية جرانيت أسود لامع لمعرض سيارات فاخر.',
-                'description_en' => 'Installation of glossy black granite flooring for a luxury car showroom.',
+                'title_ar' => 'ساحة خارجية لمعرض - الدمام',
+                'title_en' => 'Showroom Forecourt - Dammam',
+                'description_ar' => 'تبليط ساحة خارجية لمعرض بالبازلت.',
+                'description_en' => 'Basalt paving for the outdoor forecourt of a showroom.',
                 'location_ar' => 'الدمام',
                 'location_en' => 'Dammam',
                 'client_name' => 'Premium Motors',
                 'service_id' => $installation?->id,
-                'stone_type_id' => $blackGranite?->id,
+                'stone_type_id' => $basalt?->id,
                 'completed_at' => '2025-05-30',
                 'is_featured' => false,
-                'search' => ['cover' => 'car showroom black floor', 'before' => 'empty warehouse concrete floor', 'after' => 'polished black granite floor showroom', 'gallery' => 'luxury car showroom interior'],
+                'search' => ['cover' => 'basalt stone paving', 'before' => 'empty concrete forecourt', 'after' => 'dark stone plaza paving', 'gallery' => 'basalt paving detail'],
             ],
             [
                 'title_ar' => 'واجهة مسجد - حي النرجس',
@@ -100,10 +100,10 @@ class ProjectSeeder extends Seeder
                 'search' => ['cover' => 'islamic mosque stone facade', 'before' => 'building construction site', 'after' => 'mosque stone facade exterior', 'gallery' => 'mosque architecture stone'],
             ],
             [
-                'title_ar' => 'صالة استقبال فندق - مكة المكرمة',
-                'title_en' => 'Hotel Reception Lobby - Makkah',
-                'description_ar' => 'ديكور داخلي بالرخام لصالة استقبال فندق خمس نجوم.',
-                'description_en' => 'Interior marble decor for a five-star hotel reception lobby.',
+                'title_ar' => 'جدار حجري لصالة استقبال فندق - مكة المكرمة',
+                'title_en' => 'Stone Feature Wall for a Hotel Lobby - Makkah',
+                'description_ar' => 'جدار ديكوري بالحجر الطبيعي لصالة استقبال فندق.',
+                'description_en' => 'A natural stone feature wall for a hotel reception lobby.',
                 'location_ar' => 'مكة المكرمة',
                 'location_en' => 'Makkah',
                 'client_name' => 'Grand Makkah Hotel',
@@ -111,7 +111,7 @@ class ProjectSeeder extends Seeder
                 'stone_type_id' => $carrara?->id,
                 'completed_at' => '2025-09-18',
                 'is_featured' => false,
-                'search' => ['cover' => 'hotel lobby marble interior', 'before' => 'empty hotel lobby construction', 'after' => 'luxury hotel lobby marble', 'gallery' => 'hotel reception marble interior'],
+                'search' => ['cover' => 'hotel lobby stone wall', 'before' => 'empty hotel lobby construction', 'after' => 'hotel lobby natural stone wall', 'gallery' => 'stone feature wall interior'],
             ],
         ];
 

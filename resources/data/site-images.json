@@ -1,19 +1,4 @@
 {
-    "about": {
-        "id": "pexels-30112371",
-        "source": "Pexels",
-        "photographer": "Deane Bayas",
-        "photographer_url": "https://www.pexels.com/@dbaler",
-        "page_url": "https://www.pexels.com/photo/collection-of-granite-and-marble-slabs-in-factory-30112371/",
-        "license_url": "https://www.pexels.com/license/",
-        "score": 0.9229,
-        "brightness": 0.627,
-        "warmth": 0.027,
-        "kb": 182,
-        "saved_width": 1880,
-        "saved_height": 1253,
-        "picked": "manual"
-    },
     "cinema-craft": {
         "id": "pexels-30112375",
         "source": "Pexels",
@@ -40,21 +25,6 @@
         "brightness": 0.642,
         "warmth": -0.098,
         "kb": 307,
-        "saved_width": 1280,
-        "saved_height": 853,
-        "picked": "manual"
-    },
-    "cinema-space": {
-        "id": "pixabay-3588214",
-        "source": "Pixabay",
-        "photographer": "JSell",
-        "photographer_url": "https://pixabay.com/users/JSell-9751446/",
-        "page_url": "https://pixabay.com/photos/design-urban-city-office-meeting-3588214/",
-        "license_url": "https://pixabay.com/service/license-summary/",
-        "score": 0.7595,
-        "brightness": 0.422,
-        "warmth": 0.13,
-        "kb": 165,
         "saved_width": 1280,
         "saved_height": 853,
         "picked": "manual"
@@ -88,21 +58,6 @@
         "saved_width": 1880,
         "saved_height": 1253,
         "picked": "manual"
-    },
-    "hero": {
-        "id": "pexels-8146198",
-        "source": "Pexels",
-        "photographer": "Max Vakhtbovych",
-        "photographer_url": "https://www.pexels.com/@artbovich",
-        "page_url": "https://www.pexels.com/photo/room-with-brown-tiled-floor-and-glass-window-8146198/",
-        "license_url": "https://www.pexels.com/license/",
-        "score": 0.8069,
-        "brightness": 0.507,
-        "warmth": 0.064,
-        "kb": 219,
-        "saved_width": 1880,
-        "saved_height": 1255,
-        "picked": "auto"
     },
     "stone-black-granite": {
         "id": "pixabay-2095503",
@@ -178,51 +133,6 @@
         "saved_width": 1280,
         "saved_height": 857,
         "picked": "manual"
-    },
-    "texture-granite": {
-        "id": "pexels-33962544",
-        "source": "Pexels",
-        "photographer": "Patrick",
-        "photographer_url": "https://www.pexels.com/@jaralol",
-        "page_url": "https://www.pexels.com/photo/granite-texture-close-up-in-black-and-white-33962544/",
-        "license_url": "https://www.pexels.com/license/",
-        "score": 0.8264,
-        "brightness": 0.518,
-        "warmth": 0,
-        "kb": 113,
-        "saved_width": 1280,
-        "saved_height": 853,
-        "picked": "auto"
-    },
-    "texture-marble": {
-        "id": "pexels-3847496",
-        "source": "Pexels",
-        "photographer": "ready made",
-        "photographer_url": "https://www.pexels.com/@readymade",
-        "page_url": "https://www.pexels.com/photo/white-surface-3847496/",
-        "license_url": "https://www.pexels.com/license/",
-        "score": 0.814,
-        "brightness": 0.862,
-        "warmth": -0.076,
-        "kb": 13,
-        "saved_width": 1280,
-        "saved_height": 853,
-        "picked": "auto"
-    },
-    "texture-quartz": {
-        "id": "pexels-1323712",
-        "source": "Pexels",
-        "photographer": "Aleksandar Pasaric",
-        "photographer_url": "https://www.pexels.com/@apasaric",
-        "page_url": "https://www.pexels.com/photo/image-of-a-marble-surface-1323712/",
-        "license_url": "https://www.pexels.com/license/",
-        "score": 0.8245,
-        "brightness": 0.842,
-        "warmth": -0.034,
-        "kb": 13,
-        "saved_width": 1280,
-        "saved_height": 853,
-        "picked": "auto"
     },
     "texture-sandstone": {
         "id": "pexels-1369118",

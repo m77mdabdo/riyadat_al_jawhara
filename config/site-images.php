@@ -37,26 +37,26 @@ return [
     'slots' => [
         'hero' => [
             'used' => 'Home hero background (when no slide has its own image)',
-            'query' => 'white marble interior sunlight luxury',
+            'query' => 'natural stone facade night lighting',
             'max_kb' => 350,
             'text_space' => true,
         ],
         'about' => [
             'used' => 'About page banner',
-            'query' => 'marble slabs stone warehouse',
+            'query' => 'natural stone villa facade',
             'max_kb' => 250,
             'text_space' => false,
         ],
         'texture-marble' => [
-            'used' => 'Page-header band + Marble category tile (texture)',
-            'query' => 'white marble texture',
+            'used' => 'Page-header band + Limestone category tile (company photo)',
+            'query' => 'white limestone facade',
             'max_kb' => 120,
             'max_width' => 1280,
             'text_space' => true,
         ],
         'texture-granite' => [
-            'used' => 'Granite category tile + testimonials background (texture)',
-            'query' => 'granite stone surface texture',
+            'used' => 'Basalt category tile + testimonials background (company photo)',
+            'query' => 'natural stone building facade',
             'max_kb' => 120,
             'max_width' => 1280,
             'text_space' => true,
@@ -69,8 +69,8 @@ return [
             'text_space' => true,
         ],
         'texture-quartz' => [
-            'used' => 'Quartz category tile (texture)',
-            'query' => 'white quartz countertop texture',
+            'used' => 'Stones, FAQ and search page headers (company photo)',
+            'query' => 'carved limestone ornament',
             'max_kb' => 120,
             'max_width' => 1280,
             'text_space' => true,
@@ -133,7 +133,7 @@ return [
         // Cinematic homepage chapters.
         'cinema-quarry' => [
             'used' => 'Home: "From the quarry" chapter (full-bleed, parallax)',
-            'query' => 'marble quarry',
+            'query' => 'limestone quarry',
             'max_kb' => 320,
             'text_space' => true,
         ],
@@ -145,7 +145,7 @@ return [
         ],
         'cinema-space' => [
             'used' => 'Home: "Installed" chapter (full-bleed, parallax)',
-            'query' => 'luxury marble lobby interior',
+            'query' => 'natural stone villa exterior',
             'max_kb' => 320,
             'text_space' => true,
         ],
@@ -156,9 +156,8 @@ return [
     | slot, used until the category has its own image.
     */
     'category_tiles' => [
-        'marble' => 'texture-marble',
-        'granite' => 'texture-granite',
-        'quartz' => 'texture-quartz',
+        'saudi-limestone' => 'texture-marble',
+        'basalt' => 'texture-granite',
         'natural-stone' => 'texture-sandstone',
     ],
 

@@ -23,10 +23,10 @@ class SettingSeeder extends Seeder
                 'snapchat_url' => 'https://snapchat.com/add/jra.stone',
                 'working_hours_ar' => 'السبت - الخميس: 9 صباحًا - 6 مساءً',
                 'working_hours_en' => 'Sat - Thu: 9:00 AM - 6:00 PM',
-                'about_ar' => 'ريادة الجوهرة الإبداعية (JRA) شركة متخصصة في توريد وتركيب وتصميم الأحجار الطبيعية والرخام، نخدم عملاءنا في جميع أنحاء المملكة العربية السعودية بأعلى معايير الجودة والدقة والإبداع.',
-                'about_en' => 'Riyadat Al-Jawhara Al-Ibdaeya (JRA) is a company specialized in the supply, installation, and design of natural stone and marble, serving clients across Saudi Arabia with the highest standards of quality, precision, and creativity.',
-                'vision_ar' => 'أن نكون الخيار الأول في المملكة لأعمال الحجر والرخام الفاخرة.',
-                'vision_en' => 'To be the first choice in the Kingdom for premium stone and marble work.',
+                'about_ar' => 'ريادة الجوهرة الإبداعية (JRA) شركة متخصصة في توريد وتركيب وتصميم الحجر الطبيعي السعودي، نخدم عملاءنا في جميع أنحاء المملكة العربية السعودية بأعلى معايير الجودة والدقة والإبداع.',
+                'about_en' => 'Riyadat Al-Jawhara Al-Ibdaeya (JRA) is a company specialized in the supply, installation, and design of Saudi natural stone, serving clients across Saudi Arabia with the highest standards of quality, precision, and creativity.',
+                'vision_ar' => 'أن نكون الخيار الأول في المملكة لأعمال الحجر الطبيعي.',
+                'vision_en' => 'To be the first choice in the Kingdom for natural stone work.',
                 'mission_ar' => 'تقديم حلول متكاملة من التوريد إلى التركيب والتصميم بجودة عالية والتزام تام بالمواعيد.',
                 'mission_en' => 'Delivering end-to-end solutions from supply to installation and design, with high quality and strict adherence to deadlines.',
                 'map_lat' => 24.7136,
@@ -74,7 +74,7 @@ class SettingSeeder extends Seeder
     private function privacyPolicyAr(): string
     {
         return <<<'HTML'
-        <p>تحترم رياضة الجوهرة الإبداعية ("JRA"، "نحن") خصوصيتك. توضح هذه الصفحة البيانات الشخصية التي نجمعها من خلال هذا الموقع، وسبب جمعها، وكيف يمكنك طلب حذفها.</p>
+        <p>تحترم ريادة الجوهرة الإبداعية ("JRA"، "نحن") خصوصيتك. توضح هذه الصفحة البيانات الشخصية التي نجمعها من خلال هذا الموقع، وسبب جمعها، وكيف يمكنك طلب حذفها.</p>
 
         <h2>ما الذي نجمعه</h2>
         <ul>
@@ -109,7 +109,7 @@ class SettingSeeder extends Seeder
         <p>These Terms of Use govern your use of the Riyadat Al-Jawhara Al-Ibdaeya (JRA) website. By using this site, you agree to these terms.</p>
 
         <h2>Use of this site</h2>
-        <p>This website is provided to showcase our services, projects, and stone and marble products, and to let visitors request quotes and leave comments on our blog. You agree to use the quote request form and comment section honestly, and not to submit false, abusive, or unlawful content.</p>
+        <p>This website is provided to showcase our services, projects, and natural stone products, and to let visitors request quotes and leave comments on our blog. You agree to use the quote request form and comment section honestly, and not to submit false, abusive, or unlawful content.</p>
 
         <h2>Comments</h2>
         <p>All comments are reviewed before they appear publicly. We reserve the right to remove or decline to publish any comment, including spam, abusive language, or content unrelated to the post.</p>
@@ -131,10 +131,10 @@ class SettingSeeder extends Seeder
     private function termsAr(): string
     {
         return <<<'HTML'
-        <p>تحكم شروط الاستخدام هذه استخدامك لموقع رياضة الجوهرة الإبداعية (JRA). باستخدامك لهذا الموقع، فإنك توافق على هذه الشروط.</p>
+        <p>تحكم شروط الاستخدام هذه استخدامك لموقع ريادة الجوهرة الإبداعية (JRA). باستخدامك لهذا الموقع، فإنك توافق على هذه الشروط.</p>
 
         <h2>استخدام هذا الموقع</h2>
-        <p>يُقدَّم هذا الموقع لعرض خدماتنا ومشاريعنا ومنتجاتنا من الأحجار والرخام، وللسماح للزوار بطلب عروض الأسعار وترك تعليقات على مدونتنا. أنت توافق على استخدام نموذج طلب عرض السعر وقسم التعليقات بأمانة، وعدم إرسال محتوى كاذب أو مسيء أو مخالف للأنظمة.</p>
+        <p>يُقدَّم هذا الموقع لعرض خدماتنا ومشاريعنا ومنتجاتنا من الأحجار الطبيعية، وللسماح للزوار بطلب عروض الأسعار وترك تعليقات على مدونتنا. أنت توافق على استخدام نموذج طلب عرض السعر وقسم التعليقات بأمانة، وعدم إرسال محتوى كاذب أو مسيء أو مخالف للأنظمة.</p>
 
         <h2>التعليقات</h2>
         <p>تتم مراجعة جميع التعليقات قبل ظهورها للعامة. نحتفظ بالحق في حذف أو رفض نشر أي تعليق، بما في ذلك الرسائل المزعجة أو اللغة المسيئة أو المحتوى غير المرتبط بالمقال.</p>
